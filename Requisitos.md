@@ -1,4 +1,3 @@
-# Requisitos Funcionais (RF)# Requisitos Funcionais (RF)
 
 ## RF1 - Consulta de instruções de primeiros socorros
 - **Classificação**: Funcional  
