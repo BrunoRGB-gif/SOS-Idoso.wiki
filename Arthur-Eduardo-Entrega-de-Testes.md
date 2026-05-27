@@ -56,7 +56,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-2.postman_collection.json`.
+Arquivo sugerido: `tests/postman/arthur-eduardo.postman_collection.json`.
 
 Passo a passo:
 
@@ -142,7 +142,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-2.postman_collection.json`.
+Arquivo sugerido: `tests/postman/arthur-eduardo.postman_collection.json`.
 
 Passo a passo:
 
@@ -195,12 +195,12 @@ Evidência CT02:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-2-cadastro_idoso.robot`.
+Arquivo: `tests/robot/arthur-eduardo-cadastro_idoso.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-2-cadastro_idoso tests/robot/aluno-2-cadastro_idoso.robot
+robot -d evidencias/robot/arthur-eduardo-cadastro_idoso tests/robot/arthur-eduardo-cadastro_idoso.robot
 ```
 
 #### Relatório de resultados
@@ -214,9 +214,9 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-2-cadastro_idoso/report.html` |
-| log.html | `evidencias/robot/aluno-2-cadastro_idoso/log.html` |
-| output.xml | `evidencias/robot/aluno-2-cadastro_idoso/output.xml` |
+| report.html | `evidencias/robot/arthur-eduardo-cadastro_idoso/report.html` |
+| log.html | `evidencias/robot/arthur-eduardo-cadastro_idoso/log.html` |
+| output.xml | `evidencias/robot/arthur-eduardo-cadastro_idoso/output.xml` |
 
 ### UI 2 - Inclusão de contato na rede de cuidado
 
@@ -229,12 +229,12 @@ Arquivos de evidência após execução:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-2-rede_cuidado.robot`.
+Arquivo: `tests/robot/arthur-eduardo-rede_cuidado.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-2-rede_cuidado tests/robot/aluno-2-rede_cuidado.robot
+robot -d evidencias/robot/arthur-eduardo-rede_cuidado tests/robot/arthur-eduardo-rede_cuidado.robot
 ```
 
 #### Relatório de resultados
@@ -248,7 +248,7 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-2-rede_cuidado/report.html` |
-| log.html | `evidencias/robot/aluno-2-rede_cuidado/log.html` |
-| output.xml | `evidencias/robot/aluno-2-rede_cuidado/output.xml` |
+| report.html | `evidencias/robot/arthur-eduardo-rede_cuidado/report.html` |
+| log.html | `evidencias/robot/arthur-eduardo-rede_cuidado/log.html` |
+| output.xml | `evidencias/robot/arthur-eduardo-rede_cuidado/output.xml` |
 
