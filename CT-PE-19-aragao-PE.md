@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-PE-19 |
-| Integrante | MENDES ARAGÃO, EDUARDO |
 | Tipo | Aceite |
 | Técnica | Partição de Equivalência |
 | Requisito relacionado | R9 - Abrir pedido médico com descrição e urgência. |

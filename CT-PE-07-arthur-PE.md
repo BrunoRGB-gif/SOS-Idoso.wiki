@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-PE-07 |
-| Integrante | EDUARDO FERREIRA DE SOUZA, ARTHUR |
 | Tipo | Aceite |
 | Técnica | Partição de Equivalência |
 | Requisito relacionado | R3 - Permitir cadastro e atualização de perfil de idoso. |

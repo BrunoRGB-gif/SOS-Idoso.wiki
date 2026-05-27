@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-PE-13 |
-| Integrante | RYAN GOMES BARBOSA, BRUNO |
 | Tipo | Aceite |
 | Técnica | Partição de Equivalência |
 | Requisito relacionado | R5 - Permitir triagem pública de primeiros socorros. |

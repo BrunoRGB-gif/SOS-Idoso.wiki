@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-21 |
-| Integrante | MENDES ARAGÃO, EDUARDO |
 | Tipo | Aceite |
 | Técnica | Análise de Valor de Borda |
 | Requisito relacionado | R10 - Permitir médico assumir pedido e responder mensagem. |

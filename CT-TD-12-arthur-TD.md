@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-TD-12 |
-| Integrante | EDUARDO FERREIRA DE SOUZA, ARTHUR |
 | Tipo | Controle de Falha |
 | Técnica | Tabela de Decisão |
 | Requisito relacionado | R5 - Permitir triagem pública de primeiros socorros. |

@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-33 |
-| Integrante | HELER DE OLIVEIRA RORIZ, EDUARDO |
 | Tipo | Aceite |
 | Técnica | Análise de Valor de Borda |
 | Requisito relacionado | R2 - Permitir login e logout com sessão segura. |

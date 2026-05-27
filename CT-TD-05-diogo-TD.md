@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-TD-05 |
-| Integrante | DE SOUSA SANÇÃO, DIOGO |
 | Tipo | Aceite |
 | Técnica | Tabela de Decisão |
 | Requisito relacionado | R2 - Permitir login e logout com sessão segura. |

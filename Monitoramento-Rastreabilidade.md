@@ -132,9 +132,9 @@ Matriz de rastreabilidade dos testes de aceite e dos testes de controle de falha
 
 | Integrante | Testes de aceite | Testes de controle de falha |
 | --- | --- | --- |
-| DE SOUSA SANÇÃO, DIOGO | T1, T2, T3, T4, T5 | TF1, TF2, TF3, TF4, TF5 |
-| EDUARDO FERREIRA DE SOUZA, ARTHUR | T6, T7, T8, T9, T10 | TF6, TF7, TF8, TF9, TF10 |
-| RYAN GOMES BARBOSA, BRUNO | T11, T12, T13, T14, T15 | TF11, TF12, TF13, TF14, TF15 |
-| MENDES ARAGÃO, EDUARDO | T16, T17, T18, T19, T20 | TF16, TF17, TF18, TF19, TF20 |
-| MENDONCA DA COSTA, GABRIEL | T21, T22, T23, T24, T25 | TF21, TF22, TF23, TF24, TF25 |
-| HELER DE OLIVEIRA RORIZ, EDUARDO | T26, T27, T28, T29, T30 | TF26, TF27, TF28, TF29, TF30 |
+| Diogo de Sousa Sanção | T1, T2, T3, T4, T5 | TF1, TF2, TF3, TF4, TF5 |
+| Arthur Eduardo Ferreira de Souza | T6, T7, T8, T9, T10 | TF6, TF7, TF8, TF9, TF10 |
+| Bruno Ryan Gomes Barbosa | T11, T12, T13, T14, T15 | TF11, TF12, TF13, TF14, TF15 |
+| Eduardo Mendes Aragão | T16, T17, T18, T19, T20 | TF16, TF17, TF18, TF19, TF20 |
+| Gabriel Mendonça da Costa | T21, T22, T23, T24, T25 | TF21, TF22, TF23, TF24, TF25 |
+| Eduardo Heler de Oliveira Roriz | T26, T27, T28, T29, T30 | TF26, TF27, TF28, TF29, TF30 |

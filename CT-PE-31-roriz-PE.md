@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-PE-31 |
-| Integrante | HELER DE OLIVEIRA RORIZ, EDUARDO |
 | Tipo | Aceite |
 | Técnica | Partição de Equivalência |
 | Requisito relacionado | R1 - Permitir cadastro de usuário da equipe com nome, e-mail, senha e perfil. |

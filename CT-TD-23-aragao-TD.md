@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-TD-23 |
-| Integrante | MENDES ARAGÃO, EDUARDO |
 | Tipo | Aceite |
 | Técnica | Tabela de Decisão |
 | Requisito relacionado | R10 - Permitir médico assumir pedido e responder mensagem. |

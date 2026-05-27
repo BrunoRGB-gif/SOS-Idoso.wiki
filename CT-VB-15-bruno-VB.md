@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-15 |
-| Integrante | RYAN GOMES BARBOSA, BRUNO |
 | Tipo | Aceite |
 | Técnica | Análise de Valor de Borda |
 | Requisito relacionado | R6 - Registrar ocorrência anônima após triagem pública. |

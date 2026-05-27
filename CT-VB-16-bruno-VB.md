@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-16 |
-| Integrante | RYAN GOMES BARBOSA, BRUNO |
 | Tipo | Controle de Falha |
 | Técnica | Análise de Valor de Borda |
 | Requisito relacionado | R8 - Registrar ocorrência no histórico de um idoso. |

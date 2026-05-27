@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-TD-18 |
-| Integrante | RYAN GOMES BARBOSA, BRUNO |
 | Tipo | Controle de Falha |
 | Técnica | Tabela de Decisão |
 | Requisito relacionado | R9 - Abrir pedido médico com descrição e urgência. |

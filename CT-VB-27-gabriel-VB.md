@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-27 |
-| Integrante | MENDONCA DA COSTA, GABRIEL |
 | Tipo | Aceite |
 | Técnica | Análise de Valor de Borda |
 | Requisito relacionado | R11 - Permitir atualização de status de pedido médico. |

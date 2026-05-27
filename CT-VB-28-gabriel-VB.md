@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-28 |
-| Integrante | MENDONCA DA COSTA, GABRIEL |
 | Tipo | Controle de Falha |
 | Técnica | Análise de Valor de Borda |
 | Requisito relacionado | R12 - Permitir consulta de histórico e dados de acompanhamento. |

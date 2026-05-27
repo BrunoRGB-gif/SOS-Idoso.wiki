@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-TD-17 |
-| Integrante | RYAN GOMES BARBOSA, BRUNO |
 | Tipo | Aceite |
 | Técnica | Tabela de Decisão |
 | Requisito relacionado | R8 - Registrar ocorrência no histórico de um idoso. |

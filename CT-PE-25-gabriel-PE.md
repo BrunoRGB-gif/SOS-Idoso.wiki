@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-PE-25 |
-| Integrante | MENDONCA DA COSTA, GABRIEL |
 | Tipo | Aceite |
 | Técnica | Partição de Equivalência |
 | Requisito relacionado | R10 - Permitir médico assumir pedido e responder mensagem. |

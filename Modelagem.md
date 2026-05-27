@@ -2,7 +2,7 @@
 
 Esta página reúne os links para os casos de teste modelados pelo Grupo 4. Cada integrante possui dois casos de cada técnica de caixa preta: Partição de Equivalência, Análise de Valor de Borda e Tabela de Decisão.
 
-## DE SOUSA SANÇÃO, DIOGO
+## Diogo de Sousa Sanção
 
 - [CT-PE-01 - Partição de Equivalência - Autenticação e cadastro de usuário](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-01-diogo-PE)
 - [CT-PE-02 - Partição de Equivalência - Autenticação e cadastro de usuário](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-02-diogo-PE)
@@ -11,7 +11,7 @@ Esta página reúne os links para os casos de teste modelados pelo Grupo 4. Cada
 - [CT-TD-05 - Tabela de Decisão - Autenticação e cadastro de usuário](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-05-diogo-TD)
 - [CT-TD-06 - Tabela de Decisão - Autenticação e cadastro de usuário](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-06-diogo-TD)
 
-## EDUARDO FERREIRA DE SOUZA, ARTHUR
+## Arthur Eduardo Ferreira de Souza
 
 - [CT-PE-07 - Partição de Equivalência - Cadastro de idoso e rede de cuidado](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-07-arthur-PE)
 - [CT-PE-08 - Partição de Equivalência - Cadastro de idoso e rede de cuidado](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-08-arthur-PE)
@@ -20,7 +20,7 @@ Esta página reúne os links para os casos de teste modelados pelo Grupo 4. Cada
 - [CT-TD-11 - Tabela de Decisão - Cadastro de idoso e rede de cuidado](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-11-arthur-TD)
 - [CT-TD-12 - Tabela de Decisão - Cadastro de idoso e rede de cuidado](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-12-arthur-TD)
 
-## RYAN GOMES BARBOSA, BRUNO
+## Bruno Ryan Gomes Barbosa
 
 - [CT-PE-13 - Partição de Equivalência - Triagem pública e ocorrência anônima](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-13-bruno-PE)
 - [CT-PE-14 - Partição de Equivalência - Triagem pública e ocorrência anônima](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-14-bruno-PE)
@@ -29,7 +29,7 @@ Esta página reúne os links para os casos de teste modelados pelo Grupo 4. Cada
 - [CT-TD-17 - Tabela de Decisão - Triagem pública e ocorrência anônima](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-17-bruno-TD)
 - [CT-TD-18 - Tabela de Decisão - Triagem pública e ocorrência anônima](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-18-bruno-TD)
 
-## MENDES ARAGÃO, EDUARDO
+## Eduardo Mendes Aragão
 
 - [CT-PE-19 - Partição de Equivalência - Registro de ocorrência e pedido médico](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-19-aragao-PE)
 - [CT-PE-20 - Partição de Equivalência - Registro de ocorrência e pedido médico](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-20-aragao-PE)
@@ -38,7 +38,7 @@ Esta página reúne os links para os casos de teste modelados pelo Grupo 4. Cada
 - [CT-TD-23 - Tabela de Decisão - Registro de ocorrência e pedido médico](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-23-aragao-TD)
 - [CT-TD-24 - Tabela de Decisão - Registro de ocorrência e pedido médico](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-24-aragao-TD)
 
-## MENDONCA DA COSTA, GABRIEL
+## Gabriel Mendonça da Costa
 
 - [CT-PE-25 - Partição de Equivalência - Painel médico e mensagens](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-25-gabriel-PE)
 - [CT-PE-26 - Partição de Equivalência - Painel médico e mensagens](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-26-gabriel-PE)
@@ -47,7 +47,7 @@ Esta página reúne os links para os casos de teste modelados pelo Grupo 4. Cada
 - [CT-TD-29 - Tabela de Decisão - Painel médico e mensagens](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-29-gabriel-TD)
 - [CT-TD-30 - Tabela de Decisão - Painel médico e mensagens](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-30-gabriel-TD)
 
-## HELER DE OLIVEIRA RORIZ, EDUARDO
+## Eduardo Heler de Oliveira Roriz
 
 - [CT-PE-31 - Partição de Equivalência - Histórico, status e sessão](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-31-roriz-PE)
 - [CT-PE-32 - Partição de Equivalência - Histórico, status e sessão](https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-32-roriz-PE)
@@ -60,39 +60,39 @@ Esta página reúne os links para os casos de teste modelados pelo Grupo 4. Cada
 
 | Caso | Integrante | Técnica | Link |
 | --- | --- | --- | --- |
-| CT-PE-01 | DE SOUSA SANÇÃO, DIOGO | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-01-diogo-PE |
-| CT-PE-02 | DE SOUSA SANÇÃO, DIOGO | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-02-diogo-PE |
-| CT-VB-03 | DE SOUSA SANÇÃO, DIOGO | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-03-diogo-VB |
-| CT-VB-04 | DE SOUSA SANÇÃO, DIOGO | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-04-diogo-VB |
-| CT-TD-05 | DE SOUSA SANÇÃO, DIOGO | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-05-diogo-TD |
-| CT-TD-06 | DE SOUSA SANÇÃO, DIOGO | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-06-diogo-TD |
-| CT-PE-07 | EDUARDO FERREIRA DE SOUZA, ARTHUR | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-07-arthur-PE |
-| CT-PE-08 | EDUARDO FERREIRA DE SOUZA, ARTHUR | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-08-arthur-PE |
-| CT-VB-09 | EDUARDO FERREIRA DE SOUZA, ARTHUR | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-09-arthur-VB |
-| CT-VB-10 | EDUARDO FERREIRA DE SOUZA, ARTHUR | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-10-arthur-VB |
-| CT-TD-11 | EDUARDO FERREIRA DE SOUZA, ARTHUR | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-11-arthur-TD |
-| CT-TD-12 | EDUARDO FERREIRA DE SOUZA, ARTHUR | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-12-arthur-TD |
-| CT-PE-13 | RYAN GOMES BARBOSA, BRUNO | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-13-bruno-PE |
-| CT-PE-14 | RYAN GOMES BARBOSA, BRUNO | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-14-bruno-PE |
-| CT-VB-15 | RYAN GOMES BARBOSA, BRUNO | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-15-bruno-VB |
-| CT-VB-16 | RYAN GOMES BARBOSA, BRUNO | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-16-bruno-VB |
-| CT-TD-17 | RYAN GOMES BARBOSA, BRUNO | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-17-bruno-TD |
-| CT-TD-18 | RYAN GOMES BARBOSA, BRUNO | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-18-bruno-TD |
-| CT-PE-19 | MENDES ARAGÃO, EDUARDO | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-19-aragao-PE |
-| CT-PE-20 | MENDES ARAGÃO, EDUARDO | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-20-aragao-PE |
-| CT-VB-21 | MENDES ARAGÃO, EDUARDO | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-21-aragao-VB |
-| CT-VB-22 | MENDES ARAGÃO, EDUARDO | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-22-aragao-VB |
-| CT-TD-23 | MENDES ARAGÃO, EDUARDO | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-23-aragao-TD |
-| CT-TD-24 | MENDES ARAGÃO, EDUARDO | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-24-aragao-TD |
-| CT-PE-25 | MENDONCA DA COSTA, GABRIEL | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-25-gabriel-PE |
-| CT-PE-26 | MENDONCA DA COSTA, GABRIEL | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-26-gabriel-PE |
-| CT-VB-27 | MENDONCA DA COSTA, GABRIEL | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-27-gabriel-VB |
-| CT-VB-28 | MENDONCA DA COSTA, GABRIEL | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-28-gabriel-VB |
-| CT-TD-29 | MENDONCA DA COSTA, GABRIEL | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-29-gabriel-TD |
-| CT-TD-30 | MENDONCA DA COSTA, GABRIEL | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-30-gabriel-TD |
-| CT-PE-31 | HELER DE OLIVEIRA RORIZ, EDUARDO | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-31-roriz-PE |
-| CT-PE-32 | HELER DE OLIVEIRA RORIZ, EDUARDO | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-32-roriz-PE |
-| CT-VB-33 | HELER DE OLIVEIRA RORIZ, EDUARDO | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-33-roriz-VB |
-| CT-VB-34 | HELER DE OLIVEIRA RORIZ, EDUARDO | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-34-roriz-VB |
-| CT-TD-35 | HELER DE OLIVEIRA RORIZ, EDUARDO | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-35-roriz-TD |
-| CT-TD-36 | HELER DE OLIVEIRA RORIZ, EDUARDO | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-36-roriz-TD |
+| CT-PE-01 | Diogo de Sousa Sanção | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-01-diogo-PE |
+| CT-PE-02 | Diogo de Sousa Sanção | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-02-diogo-PE |
+| CT-VB-03 | Diogo de Sousa Sanção | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-03-diogo-VB |
+| CT-VB-04 | Diogo de Sousa Sanção | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-04-diogo-VB |
+| CT-TD-05 | Diogo de Sousa Sanção | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-05-diogo-TD |
+| CT-TD-06 | Diogo de Sousa Sanção | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-06-diogo-TD |
+| CT-PE-07 | Arthur Eduardo Ferreira de Souza | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-07-arthur-PE |
+| CT-PE-08 | Arthur Eduardo Ferreira de Souza | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-08-arthur-PE |
+| CT-VB-09 | Arthur Eduardo Ferreira de Souza | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-09-arthur-VB |
+| CT-VB-10 | Arthur Eduardo Ferreira de Souza | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-10-arthur-VB |
+| CT-TD-11 | Arthur Eduardo Ferreira de Souza | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-11-arthur-TD |
+| CT-TD-12 | Arthur Eduardo Ferreira de Souza | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-12-arthur-TD |
+| CT-PE-13 | Bruno Ryan Gomes Barbosa | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-13-bruno-PE |
+| CT-PE-14 | Bruno Ryan Gomes Barbosa | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-14-bruno-PE |
+| CT-VB-15 | Bruno Ryan Gomes Barbosa | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-15-bruno-VB |
+| CT-VB-16 | Bruno Ryan Gomes Barbosa | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-16-bruno-VB |
+| CT-TD-17 | Bruno Ryan Gomes Barbosa | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-17-bruno-TD |
+| CT-TD-18 | Bruno Ryan Gomes Barbosa | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-18-bruno-TD |
+| CT-PE-19 | Eduardo Mendes Aragão | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-19-aragao-PE |
+| CT-PE-20 | Eduardo Mendes Aragão | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-20-aragao-PE |
+| CT-VB-21 | Eduardo Mendes Aragão | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-21-aragao-VB |
+| CT-VB-22 | Eduardo Mendes Aragão | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-22-aragao-VB |
+| CT-TD-23 | Eduardo Mendes Aragão | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-23-aragao-TD |
+| CT-TD-24 | Eduardo Mendes Aragão | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-24-aragao-TD |
+| CT-PE-25 | Gabriel Mendonça da Costa | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-25-gabriel-PE |
+| CT-PE-26 | Gabriel Mendonça da Costa | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-26-gabriel-PE |
+| CT-VB-27 | Gabriel Mendonça da Costa | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-27-gabriel-VB |
+| CT-VB-28 | Gabriel Mendonça da Costa | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-28-gabriel-VB |
+| CT-TD-29 | Gabriel Mendonça da Costa | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-29-gabriel-TD |
+| CT-TD-30 | Gabriel Mendonça da Costa | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-30-gabriel-TD |
+| CT-PE-31 | Eduardo Heler de Oliveira Roriz | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-31-roriz-PE |
+| CT-PE-32 | Eduardo Heler de Oliveira Roriz | Partição de Equivalência | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-PE-32-roriz-PE |
+| CT-VB-33 | Eduardo Heler de Oliveira Roriz | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-33-roriz-VB |
+| CT-VB-34 | Eduardo Heler de Oliveira Roriz | Análise de Valor de Borda | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-VB-34-roriz-VB |
+| CT-TD-35 | Eduardo Heler de Oliveira Roriz | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-35-roriz-TD |
+| CT-TD-36 | Eduardo Heler de Oliveira Roriz | Tabela de Decisão | https://github.com/BrunoRGB-gif/SOS-Idoso/wiki/CT-TD-36-roriz-TD |

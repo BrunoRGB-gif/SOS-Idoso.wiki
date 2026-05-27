@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-PE-02 |
-| Integrante | DE SOUSA SANÇÃO, DIOGO |
 | Tipo | Controle de Falha |
 | Técnica | Partição de Equivalência |
 | Requisito relacionado | R1 - Permitir cadastro de usuário da equipe com nome, e-mail, senha e perfil. |

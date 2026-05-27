@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-PE-26 |
-| Integrante | MENDONCA DA COSTA, GABRIEL |
 | Tipo | Controle de Falha |
 | Técnica | Partição de Equivalência |
 | Requisito relacionado | R11 - Permitir atualização de status de pedido médico. |

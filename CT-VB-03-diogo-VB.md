@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-03 |
-| Integrante | DE SOUSA SANÇÃO, DIOGO |
 | Tipo | Aceite |
 | Técnica | Análise de Valor de Borda |
 | Requisito relacionado | R2 - Permitir login e logout com sessão segura. |

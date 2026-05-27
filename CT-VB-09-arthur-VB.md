@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-09 |
-| Integrante | EDUARDO FERREIRA DE SOUZA, ARTHUR |
 | Tipo | Aceite |
 | Técnica | Análise de Valor de Borda |
 | Requisito relacionado | R4 - Permitir cadastro de contatos da rede de cuidado. |

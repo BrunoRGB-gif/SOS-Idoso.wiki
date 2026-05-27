@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-PE-14 |
-| Integrante | RYAN GOMES BARBOSA, BRUNO |
 | Tipo | Controle de Falha |
 | Técnica | Partição de Equivalência |
 | Requisito relacionado | R6 - Registrar ocorrência anônima após triagem pública. |

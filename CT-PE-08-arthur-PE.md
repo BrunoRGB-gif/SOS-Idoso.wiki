@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-PE-08 |
-| Integrante | EDUARDO FERREIRA DE SOUZA, ARTHUR |
 | Tipo | Controle de Falha |
 | Técnica | Partição de Equivalência |
 | Requisito relacionado | R3 - Permitir cadastro e atualização de perfil de idoso. |

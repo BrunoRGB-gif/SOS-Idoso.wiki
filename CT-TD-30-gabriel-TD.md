@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-TD-30 |
-| Integrante | MENDONCA DA COSTA, GABRIEL |
 | Tipo | Controle de Falha |
 | Técnica | Tabela de Decisão |
 | Requisito relacionado | R12 - Permitir consulta de histórico e dados de acompanhamento. |

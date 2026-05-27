@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-TD-24 |
-| Integrante | MENDES ARAGÃO, EDUARDO |
 | Tipo | Controle de Falha |
 | Técnica | Tabela de Decisão |
 | Requisito relacionado | R10 - Permitir médico assumir pedido e responder mensagem. |

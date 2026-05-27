@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-TD-36 |
-| Integrante | HELER DE OLIVEIRA RORIZ, EDUARDO |
 | Tipo | Controle de Falha |
 | Técnica | Tabela de Decisão |
 | Requisito relacionado | R3 - Permitir cadastro e atualização de perfil de idoso. |

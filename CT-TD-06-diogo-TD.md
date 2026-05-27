@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-TD-06 |
-| Integrante | DE SOUSA SANÇÃO, DIOGO |
 | Tipo | Controle de Falha |
 | Técnica | Tabela de Decisão |
 | Requisito relacionado | R3 - Permitir cadastro e atualização de perfil de idoso. |

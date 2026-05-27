@@ -3,7 +3,6 @@
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-34 |
-| Integrante | HELER DE OLIVEIRA RORIZ, EDUARDO |
 | Tipo | Controle de Falha |
 | Técnica | Análise de Valor de Borda |
 | Requisito relacionado | R2 - Permitir login e logout com sessão segura. |
