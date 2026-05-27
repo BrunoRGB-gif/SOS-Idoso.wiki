@@ -54,7 +54,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-4.postman_collection.json`.
+Arquivo sugerido: `tests/postman/eduardo-aragao.postman_collection.json`.
 
 Passo a passo:
 
@@ -142,7 +142,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-4.postman_collection.json`.
+Arquivo sugerido: `tests/postman/eduardo-aragao.postman_collection.json`.
 
 Passo a passo:
 
@@ -195,12 +195,12 @@ Evidência CT02:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-4-nova_ocorrencia.robot`.
+Arquivo: `tests/robot/eduardo-aragao-nova_ocorrencia.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-4-nova_ocorrencia tests/robot/aluno-4-nova_ocorrencia.robot
+robot -d evidencias/robot/eduardo-aragao-nova_ocorrencia tests/robot/eduardo-aragao-nova_ocorrencia.robot
 ```
 
 #### Relatório de resultados
@@ -214,9 +214,9 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-4-nova_ocorrencia/report.html` |
-| log.html | `evidencias/robot/aluno-4-nova_ocorrencia/log.html` |
-| output.xml | `evidencias/robot/aluno-4-nova_ocorrencia/output.xml` |
+| report.html | `evidencias/robot/eduardo-aragao-nova_ocorrencia/report.html` |
+| log.html | `evidencias/robot/eduardo-aragao-nova_ocorrencia/log.html` |
+| output.xml | `evidencias/robot/eduardo-aragao-nova_ocorrencia/output.xml` |
 
 ### UI 2 - Pedido de ajuda médica pela interface
 
@@ -229,12 +229,12 @@ Arquivos de evidência após execução:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-4-pedido_medico.robot`.
+Arquivo: `tests/robot/eduardo-aragao-pedido_medico.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-4-pedido_medico tests/robot/aluno-4-pedido_medico.robot
+robot -d evidencias/robot/eduardo-aragao-pedido_medico tests/robot/eduardo-aragao-pedido_medico.robot
 ```
 
 #### Relatório de resultados
@@ -248,7 +248,7 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-4-pedido_medico/report.html` |
-| log.html | `evidencias/robot/aluno-4-pedido_medico/log.html` |
-| output.xml | `evidencias/robot/aluno-4-pedido_medico/output.xml` |
+| report.html | `evidencias/robot/eduardo-aragao-pedido_medico/report.html` |
+| log.html | `evidencias/robot/eduardo-aragao-pedido_medico/log.html` |
+| output.xml | `evidencias/robot/eduardo-aragao-pedido_medico/output.xml` |
 
