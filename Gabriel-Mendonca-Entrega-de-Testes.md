@@ -1,6 +1,4 @@
-# Grupo 4 - MENDONCA DA COSTA, GABRIEL - Entrega de Testes
-
-Integrante: MENDONCA DA COSTA, GABRIEL
+# Grupo 4 - Gabriel Mendonça da Costa - Entrega de Testes
 
 Projeto: SOS Idoso. Base URL local: `http://localhost:3000`.
 
@@ -237,4 +235,3 @@ Arquivos de evidência após execução:
 | report.html | `evidencias/robot/gabriel-mendonca-resposta_medica/report.html` |
 | log.html | `evidencias/robot/gabriel-mendonca-resposta_medica/log.html` |
 | output.xml | `evidencias/robot/gabriel-mendonca-resposta_medica/output.xml` |
-

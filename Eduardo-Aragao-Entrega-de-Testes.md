@@ -1,6 +1,4 @@
-# Grupo 4 - MENDES ARAGÃO, EDUARDO - Entrega de Testes
-
-Integrante: MENDES ARAGÃO, EDUARDO
+# Grupo 4 - Eduardo Mendes Aragão - Entrega de Testes
 
 Projeto: SOS Idoso. Base URL local: `http://localhost:3000`.
 
@@ -251,4 +249,3 @@ Arquivos de evidência após execução:
 | report.html | `evidencias/robot/eduardo-aragao-pedido_medico/report.html` |
 | log.html | `evidencias/robot/eduardo-aragao-pedido_medico/log.html` |
 | output.xml | `evidencias/robot/eduardo-aragao-pedido_medico/output.xml` |
-

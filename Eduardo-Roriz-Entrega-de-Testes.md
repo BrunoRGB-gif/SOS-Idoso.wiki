@@ -1,6 +1,4 @@
-# Grupo 4 - HELER DE OLIVEIRA RORIZ, EDUARDO - Entrega de Testes
-
-Integrante: HELER DE OLIVEIRA RORIZ, EDUARDO
+# Grupo 4 - Eduardo Heler de Oliveira Roriz - Entrega de Testes
 
 Projeto: SOS Idoso. Base URL local: `http://localhost:3000`.
 
@@ -237,4 +235,3 @@ Arquivos de evidência após execução:
 | report.html | `evidencias/robot/eduardo-roriz-logout_interface/report.html` |
 | log.html | `evidencias/robot/eduardo-roriz-logout_interface/log.html` |
 | output.xml | `evidencias/robot/eduardo-roriz-logout_interface/output.xml` |
-

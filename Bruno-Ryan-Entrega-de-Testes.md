@@ -1,6 +1,4 @@
-# Grupo 4 - RYAN GOMES BARBOSA, BRUNO - Entrega de Testes
-
-Integrante: RYAN GOMES BARBOSA, BRUNO
+# Grupo 4 - Bruno Ryan Gomes Barbosa - Entrega de Testes
 
 Projeto: SOS Idoso. Base URL local: `http://localhost:3000`.
 
@@ -249,4 +247,3 @@ Arquivos de evidência após execução:
 | report.html | `evidencias/robot/bruno-ryan-finalizacao_anonima/report.html` |
 | log.html | `evidencias/robot/bruno-ryan-finalizacao_anonima/log.html` |
 | output.xml | `evidencias/robot/bruno-ryan-finalizacao_anonima/output.xml` |
-

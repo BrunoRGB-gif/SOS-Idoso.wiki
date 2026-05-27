@@ -1,6 +1,4 @@
-# Grupo 4 - DE SOUSA SANÇÃO, DIOGO - Entrega de Testes
-
-Integrante: DE SOUSA SANÇÃO, DIOGO
+# Grupo 4 - Diogo de Sousa Sanção - Entrega de Testes
 
 Projeto: SOS Idoso. Base URL local: `http://localhost:3000`.
 
@@ -241,4 +239,3 @@ Arquivos de evidência após execução:
 | report.html | `evidencias/robot/diogo-sancao-cadastro_conta/report.html` |
 | log.html | `evidencias/robot/diogo-sancao-cadastro_conta/log.html` |
 | output.xml | `evidencias/robot/diogo-sancao-cadastro_conta/output.xml` |
-

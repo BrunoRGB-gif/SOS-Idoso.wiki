@@ -1,6 +1,4 @@
-# Grupo 4 - EDUARDO FERREIRA DE SOUZA, ARTHUR - Entrega de Testes
-
-Integrante: EDUARDO FERREIRA DE SOUZA, ARTHUR
+# Grupo 4 - Arthur Eduardo Ferreira de Souza - Entrega de Testes
 
 Projeto: SOS Idoso. Base URL local: `http://localhost:3000`.
 
@@ -251,4 +249,3 @@ Arquivos de evidência após execução:
 | report.html | `evidencias/robot/arthur-eduardo-rede_cuidado/report.html` |
 | log.html | `evidencias/robot/arthur-eduardo-rede_cuidado/log.html` |
 | output.xml | `evidencias/robot/arthur-eduardo-rede_cuidado/output.xml` |
-
