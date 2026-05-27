@@ -46,7 +46,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-5.postman_collection.json`.
+Arquivo sugerido: `tests/postman/gabriel-mendonca.postman_collection.json`.
 
 Passo a passo:
 
@@ -128,7 +128,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-5.postman_collection.json`.
+Arquivo sugerido: `tests/postman/gabriel-mendonca.postman_collection.json`.
 
 Passo a passo:
 
@@ -181,12 +181,12 @@ Evidência CT02:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-5-painel_medico_assumir.robot`.
+Arquivo: `tests/robot/gabriel-mendonca-painel_medico_assumir.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-5-painel_medico_assumir tests/robot/aluno-5-painel_medico_assumir.robot
+robot -d evidencias/robot/gabriel-mendonca-painel_medico_assumir tests/robot/gabriel-mendonca-painel_medico_assumir.robot
 ```
 
 #### Relatório de resultados
@@ -200,9 +200,9 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-5-painel_medico_assumir/report.html` |
-| log.html | `evidencias/robot/aluno-5-painel_medico_assumir/log.html` |
-| output.xml | `evidencias/robot/aluno-5-painel_medico_assumir/output.xml` |
+| report.html | `evidencias/robot/gabriel-mendonca-painel_medico_assumir/report.html` |
+| log.html | `evidencias/robot/gabriel-mendonca-painel_medico_assumir/log.html` |
+| output.xml | `evidencias/robot/gabriel-mendonca-painel_medico_assumir/output.xml` |
 
 ### UI 2 - Resposta médica no pedido
 
@@ -215,12 +215,12 @@ Arquivos de evidência após execução:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-5-resposta_medica.robot`.
+Arquivo: `tests/robot/gabriel-mendonca-resposta_medica.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-5-resposta_medica tests/robot/aluno-5-resposta_medica.robot
+robot -d evidencias/robot/gabriel-mendonca-resposta_medica tests/robot/gabriel-mendonca-resposta_medica.robot
 ```
 
 #### Relatório de resultados
@@ -234,7 +234,7 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-5-resposta_medica/report.html` |
-| log.html | `evidencias/robot/aluno-5-resposta_medica/log.html` |
-| output.xml | `evidencias/robot/aluno-5-resposta_medica/output.xml` |
+| report.html | `evidencias/robot/gabriel-mendonca-resposta_medica/report.html` |
+| log.html | `evidencias/robot/gabriel-mendonca-resposta_medica/log.html` |
+| output.xml | `evidencias/robot/gabriel-mendonca-resposta_medica/output.xml` |
 
