@@ -50,7 +50,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-1.postman_collection.json`.
+Arquivo sugerido: `tests/postman/diogo-sancao.postman_collection.json`.
 
 Passo a passo:
 
@@ -132,7 +132,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-1.postman_collection.json`.
+Arquivo sugerido: `tests/postman/diogo-sancao.postman_collection.json`.
 
 Passo a passo:
 
@@ -185,12 +185,12 @@ Evidência CT02:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-1-login_area_equipe.robot`.
+Arquivo: `tests/robot/diogo-sancao-login_area_equipe.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-1-login_area_equipe tests/robot/aluno-1-login_area_equipe.robot
+robot -d evidencias/robot/diogo-sancao-login_area_equipe tests/robot/diogo-sancao-login_area_equipe.robot
 ```
 
 #### Relatório de resultados
@@ -204,9 +204,9 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-1-login_area_equipe/report.html` |
-| log.html | `evidencias/robot/aluno-1-login_area_equipe/log.html` |
-| output.xml | `evidencias/robot/aluno-1-login_area_equipe/output.xml` |
+| report.html | `evidencias/robot/diogo-sancao-login_area_equipe/report.html` |
+| log.html | `evidencias/robot/diogo-sancao-login_area_equipe/log.html` |
+| output.xml | `evidencias/robot/diogo-sancao-login_area_equipe/output.xml` |
 
 ### UI 2 - Criação de conta da equipe
 
@@ -219,12 +219,12 @@ Arquivos de evidência após execução:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-1-cadastro_conta.robot`.
+Arquivo: `tests/robot/diogo-sancao-cadastro_conta.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-1-cadastro_conta tests/robot/aluno-1-cadastro_conta.robot
+robot -d evidencias/robot/diogo-sancao-cadastro_conta tests/robot/diogo-sancao-cadastro_conta.robot
 ```
 
 #### Relatório de resultados
@@ -238,7 +238,7 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-1-cadastro_conta/report.html` |
-| log.html | `evidencias/robot/aluno-1-cadastro_conta/log.html` |
-| output.xml | `evidencias/robot/aluno-1-cadastro_conta/output.xml` |
+| report.html | `evidencias/robot/diogo-sancao-cadastro_conta/report.html` |
+| log.html | `evidencias/robot/diogo-sancao-cadastro_conta/log.html` |
+| output.xml | `evidencias/robot/diogo-sancao-cadastro_conta/output.xml` |
 
