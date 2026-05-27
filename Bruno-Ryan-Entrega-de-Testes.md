@@ -56,7 +56,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-3.postman_collection.json`.
+Arquivo sugerido: `tests/postman/bruno-ryan.postman_collection.json`.
 
 Passo a passo:
 
@@ -140,7 +140,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-3.postman_collection.json`.
+Arquivo sugerido: `tests/postman/bruno-ryan.postman_collection.json`.
 
 Passo a passo:
 
@@ -193,12 +193,12 @@ Evidência CT02:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-3-triagem_publica.robot`.
+Arquivo: `tests/robot/bruno-ryan-triagem_publica.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-3-triagem_publica tests/robot/aluno-3-triagem_publica.robot
+robot -d evidencias/robot/bruno-ryan-triagem_publica tests/robot/bruno-ryan-triagem_publica.robot
 ```
 
 #### Relatório de resultados
@@ -212,9 +212,9 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-3-triagem_publica/report.html` |
-| log.html | `evidencias/robot/aluno-3-triagem_publica/log.html` |
-| output.xml | `evidencias/robot/aluno-3-triagem_publica/output.xml` |
+| report.html | `evidencias/robot/bruno-ryan-triagem_publica/report.html` |
+| log.html | `evidencias/robot/bruno-ryan-triagem_publica/log.html` |
+| output.xml | `evidencias/robot/bruno-ryan-triagem_publica/output.xml` |
 
 ### UI 2 - Finalização de ocorrência anônima
 
@@ -227,12 +227,12 @@ Arquivos de evidência após execução:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-3-finalizacao_anonima.robot`.
+Arquivo: `tests/robot/bruno-ryan-finalizacao_anonima.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-3-finalizacao_anonima tests/robot/aluno-3-finalizacao_anonima.robot
+robot -d evidencias/robot/bruno-ryan-finalizacao_anonima tests/robot/bruno-ryan-finalizacao_anonima.robot
 ```
 
 #### Relatório de resultados
@@ -246,7 +246,7 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-3-finalizacao_anonima/report.html` |
-| log.html | `evidencias/robot/aluno-3-finalizacao_anonima/log.html` |
-| output.xml | `evidencias/robot/aluno-3-finalizacao_anonima/output.xml` |
+| report.html | `evidencias/robot/bruno-ryan-finalizacao_anonima/report.html` |
+| log.html | `evidencias/robot/bruno-ryan-finalizacao_anonima/log.html` |
+| output.xml | `evidencias/robot/bruno-ryan-finalizacao_anonima/output.xml` |
 
