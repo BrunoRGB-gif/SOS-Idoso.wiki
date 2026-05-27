@@ -48,7 +48,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-6.postman_collection.json`.
+Arquivo sugerido: `tests/postman/eduardo-roriz.postman_collection.json`.
 
 Passo a passo:
 
@@ -128,7 +128,7 @@ Respostas principais:
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/aluno-6.postman_collection.json`.
+Arquivo sugerido: `tests/postman/eduardo-roriz.postman_collection.json`.
 
 Passo a passo:
 
@@ -181,12 +181,12 @@ Evidência CT02:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-6-historico_ocorrencias.robot`.
+Arquivo: `tests/robot/eduardo-roriz-historico_ocorrencias.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-6-historico_ocorrencias tests/robot/aluno-6-historico_ocorrencias.robot
+robot -d evidencias/robot/eduardo-roriz-historico_ocorrencias tests/robot/eduardo-roriz-historico_ocorrencias.robot
 ```
 
 #### Relatório de resultados
@@ -200,9 +200,9 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-6-historico_ocorrencias/report.html` |
-| log.html | `evidencias/robot/aluno-6-historico_ocorrencias/log.html` |
-| output.xml | `evidencias/robot/aluno-6-historico_ocorrencias/output.xml` |
+| report.html | `evidencias/robot/eduardo-roriz-historico_ocorrencias/report.html` |
+| log.html | `evidencias/robot/eduardo-roriz-historico_ocorrencias/log.html` |
+| output.xml | `evidencias/robot/eduardo-roriz-historico_ocorrencias/output.xml` |
 
 ### UI 2 - Logout da área autenticada
 
@@ -215,12 +215,12 @@ Arquivos de evidência após execução:
 
 #### Implementação Robot Framework + SeleniumLibrary
 
-Arquivo: `tests/robot/aluno-6-logout_interface.robot`.
+Arquivo: `tests/robot/eduardo-roriz-logout_interface.robot`.
 
 Comando de execução:
 
 ```powershell
-robot -d evidencias/robot/aluno-6-logout_interface tests/robot/aluno-6-logout_interface.robot
+robot -d evidencias/robot/eduardo-roriz-logout_interface tests/robot/eduardo-roriz-logout_interface.robot
 ```
 
 #### Relatório de resultados
@@ -234,7 +234,7 @@ Arquivos de evidência após execução:
 
 | Arquivo | Link no repositório |
 |---|---|
-| report.html | `evidencias/robot/aluno-6-logout_interface/report.html` |
-| log.html | `evidencias/robot/aluno-6-logout_interface/log.html` |
-| output.xml | `evidencias/robot/aluno-6-logout_interface/output.xml` |
+| report.html | `evidencias/robot/eduardo-roriz-logout_interface/report.html` |
+| log.html | `evidencias/robot/eduardo-roriz-logout_interface/log.html` |
+| output.xml | `evidencias/robot/eduardo-roriz-logout_interface/output.xml` |
 
