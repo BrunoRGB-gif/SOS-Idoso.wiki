@@ -268,10 +268,18 @@ pm.test("Resposta possui mensagem esperada", function () {
 
 Condições: relato contém palavra-chave de queda; usuário responde às perguntas da triagem. Resultado esperado: tela de orientação visível com ações de primeiros socorros.
 
-| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+| Condicao / Regra | CT01 | CT02 | CT03 |
 |---|---|---|---|
-| CT01 | Relato publico com palavra-chave de queda | Usuario informa que a avo caiu no banheiro e sente dor | Interface identifica o caso como Queda e mostra o primeiro passo da triagem |
-| CT02 | Relato de queda com respostas negativas na triagem | Usuario responde Nao para as perguntas exibidas | Sistema conclui a triagem e mostra a area de orientacao com acoes recomendadas |
+| Relato preenchido | S | S | N |
+| Relato contem palavra-chave de queda | S | S | - |
+| Perguntas da triagem respondidas | N | S | - |
+| Resultado esperado | Mostrar caso Queda e Passo 1 | Mostrar orientacao com acoes recomendadas | Bloquear analise sem relato |
+
+| Caso | Combinacao testada | Resposta perceptivel do sistema |
+|---|---|---|
+| CT01 | Relato de queda informado antes de responder perguntas | Interface identifica o caso como Queda e mostra o primeiro passo da triagem |
+| CT02 | Relato de queda com perguntas respondidas | Sistema conclui a triagem e mostra a area de orientacao com acoes recomendadas |
+| CT03 | Relato vazio | Sistema nao inicia triagem sem relato |
 
 #### Implementação Robot Framework + SeleniumLibrary
 

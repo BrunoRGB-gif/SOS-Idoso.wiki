@@ -233,10 +233,19 @@ pm.test("Resposta possui mensagem esperada", function () {
 
 Condições: idoso cadastrado, triagem concluída e resposta 'Ainda não' selecionada. Só com essas condições o botão Salvar ocorrência fica disponível.
 
-| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
-|---|---|---|---|
-| CT01 | Ocorrencia autenticada com resposta de ajuda informada | Idoso cadastrado, triagem concluida e resposta Ainda nao selecionada | Botao de salvar ocorrencia aparece e o historico e atualizado apos o salvamento |
-| CT02 | Ocorrencia sem resposta sobre ajuda | Idoso cadastrado e triagem concluida, mas sem escolher Sim ou Ainda nao | Sistema nao mostra a acao Salvar no historico |
+| Condicao / Regra | CT01 | CT02 | CT03 | CT04 |
+|---|---|---|---|---|
+| Idoso cadastrado e selecionado | S | S | N | S |
+| Triagem concluida | S | S | S | N |
+| Resposta sobre ajuda selecionada | S | N | S | S |
+| Resultado esperado | Salvar no historico disponivel | Nao mostrar salvar | Bloquear por falta de idoso | Nao mostrar salvar |
+
+| Caso | Combinacao testada | Resposta perceptivel do sistema |
+|---|---|---|
+| CT01 | Idoso selecionado, triagem concluida e resposta Ainda nao | Botao de salvar ocorrencia aparece e o historico e atualizado apos o salvamento |
+| CT02 | Idoso selecionado e triagem concluida, mas sem resposta sobre ajuda | Sistema nao mostra a acao Salvar no historico |
+| CT03 | Sem idoso selecionado | Sistema nao permite salvar ocorrencia vinculada |
+| CT04 | Triagem nao concluida | Sistema nao mostra a acao Salvar no historico |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -274,10 +283,20 @@ Arquivos de evidência:
 
 Condições: usuário autenticado, idoso selecionado, triagem concluída e ajuda não conseguida. Resultado: botão Pedir ajuda médica disponível.
 
-| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
-|---|---|---|---|
-| CT01 | Pedido medico apos ocorrencia autenticada | Idoso cadastrado, triagem concluida e pedido enviado pelo botao Pedir ajuda medica | Area da equipe mostra a secao de pedidos |
-| CT02 | Ajuda nao conseguida na finalizacao | Usuario marca Ainda nao na pergunta sobre ajuda | Botao Pedir ajuda medica permanece disponivel |
+| Condicao / Regra | CT01 | CT02 | CT03 | CT04 |
+|---|---|---|---|---|
+| Usuario autenticado | S | S | S | N |
+| Idoso selecionado | S | S | N | S |
+| Triagem concluida | S | N | S | S |
+| Ajuda nao conseguida | S | S | S | S |
+| Resultado esperado | Mostrar pedido medico | Nao mostrar pedido | Nao mostrar pedido | Solicitar login |
+
+| Caso | Combinacao testada | Resposta perceptivel do sistema |
+|---|---|---|
+| CT01 | Usuario autenticado, idoso selecionado, triagem concluida e ajuda nao conseguida | Area da equipe mostra a secao de pedidos |
+| CT02 | Triagem nao concluida | Botao de pedido medico nao fica disponivel |
+| CT03 | Sem idoso selecionado | Botao de pedido medico nao fica disponivel |
+| CT04 | Usuario sem sessao | Sistema solicita login |
 
 #### Implementação Robot Framework + SeleniumLibrary
 

@@ -1,31 +1,41 @@
-# CT-TD-23 - Tabela de Decisão - Salvar ocorrência
+# CT-TD-23 - Tabela de Decisao - Salvar ocorrencia autenticada
 
-| Campo | Conteúdo |
+| Campo | Conteudo |
 |---|---|
 | Identificador | CT-TD-23 |
 | Tipo | Aceite |
-| Técnica | Tabela de Decisão |
-| Entrada foco | idoso + triagem + ajuda |
-| Regra avaliada | Salvar só fica disponível com condições necessárias. |
-| Responsável | Eduardo Mendes Aragão |
+| Tecnica | Tabela de Decisao |
+| Entrada foco | idoso + triagem + resposta sobre ajuda |
+| Regra avaliada | O resultado depende da combinacao entre as condicoes da tabela. |
+| Responsavel | Eduardo Mendes Aragao |
 
 ## Modelagem
 
-A técnica foi aplicada quando o resultado depende da combinação de condições.
+Nesta tecnica, cada coluna representa uma regra de decisao. S = condicao verdadeira, N = condicao falsa e - = condicao que nao interfere naquela regra.
 
-| Regra | Combinação de condições | Valor usado no teste | Resultado esperado |
-|---|---|---|---|
-| R1 | S/S/nao | idoso, triagem, Ainda não | salva histórico |
-| R2 | S/S/- | sem resposta ajuda | não mostra salvar |
-| R3 | N/S/nao | sem idoso | bloqueia |
+| Condicao / Regra | CT01 | CT02 | CT03 | CT04 |
+|---|---|---|---|---|
+| Idoso cadastrado/selecionado | S | S | N | S |
+| Triagem concluida | S | S | S | N |
+| Resposta sobre ajuda selecionada | S | N | S | S |
+| Resultado esperado | Salvar no historico disponivel | Nao mostrar salvar | Bloquear por falta de idoso | Nao mostrar salvar |
+
+## Casos derivados da tabela
+
+| Caso | Combinacao testada | Resultado esperado |
+|---|---|---|
+| CT01 | Idoso selecionado, triagem concluida e ajuda respondida | Salvar no historico disponivel |
+| CT02 | Idoso e triagem ok, mas ajuda sem resposta | Nao mostrar salvar |
+| CT03 | Sem idoso selecionado | Bloquear por falta de idoso |
+| CT04 | Triagem nao concluida | Nao mostrar salvar |
 
 ## Passos do teste
 
-1. Preparar o estado inicial informado na modelagem.
-2. Informar exatamente o valor indicado na tabela.
-3. Executar a ação principal do endpoint ou da tela.
-4. Conferir status, mensagem ou elemento visível esperado.
+1. Preparar o estado inicial indicado no caso derivado.
+2. Aplicar a combinacao de condicoes da coluna correspondente.
+3. Executar a acao principal do endpoint ou da tela.
+4. Conferir status, mensagem ou elemento visivel esperado.
 
-## Evidência esperada
+## Evidencia esperada
 
-A evidência deve aparecer no relatório Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.
+A evidencia deve aparecer no relatorio Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.

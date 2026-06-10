@@ -1,31 +1,42 @@
-# CT-TD-17 - Tabela de Decisão - Triagem pública
+# CT-TD-17 - Tabela de Decisao - Triagem publica
 
-| Campo | Conteúdo |
+| Campo | Conteudo |
 |---|---|
 | Identificador | CT-TD-17 |
 | Tipo | Aceite |
-| Técnica | Tabela de Decisão |
-| Entrada foco | relato + respostas |
-| Regra avaliada | Orientação depende do problema e das respostas. |
-| Responsável | Bruno Ryan Gomes Barbosa |
+| Tecnica | Tabela de Decisao |
+| Entrada foco | relato + tipo de problema + respostas da triagem |
+| Regra avaliada | O resultado depende da combinacao entre as condicoes da tabela. |
+| Responsavel | Bruno Ryan Gomes Barbosa |
 
 ## Modelagem
 
-A técnica foi aplicada quando o resultado depende da combinação de condições.
+Nesta tecnica, cada coluna representa uma regra de decisao. S = condicao verdadeira, N = condicao falsa e - = condicao que nao interfere naquela regra.
 
-| Regra | Combinação de condições | Valor usado no teste | Resultado esperado |
-|---|---|---|---|
-| R1 | queda + respostas não críticas | queda / todos Não | orientação de observação |
-| R2 | falta de ar + crítico | falta de ar / Sim crítico | chamar ajuda |
-| R3 | relato vazio | sem relato | bloqueio |
+| Condicao / Regra | CT01 | CT02 | CT03 | CT04 |
+|---|---|---|---|---|
+| Relato preenchido | S | S | S | N |
+| Relato contem queda | S | N | N | - |
+| Relato contem sinal critico | N | S | N | - |
+| Perguntas respondidas | S | S | S | - |
+| Resultado esperado | Orientacao para queda | Orientacao critica | Orientacao geral | Bloqueio por relato vazio |
+
+## Casos derivados da tabela
+
+| Caso | Combinacao testada | Resultado esperado |
+|---|---|---|
+| CT01 | Relato de queda e perguntas respondidas | Orientacao para queda |
+| CT02 | Relato com falta de ar ou sinal critico | Orientacao critica |
+| CT03 | Relato sem palavra especifica e perguntas respondidas | Orientacao geral |
+| CT04 | Relato vazio | Bloqueio por relato vazio |
 
 ## Passos do teste
 
-1. Preparar o estado inicial informado na modelagem.
-2. Informar exatamente o valor indicado na tabela.
-3. Executar a ação principal do endpoint ou da tela.
-4. Conferir status, mensagem ou elemento visível esperado.
+1. Preparar o estado inicial indicado no caso derivado.
+2. Aplicar a combinacao de condicoes da coluna correspondente.
+3. Executar a acao principal do endpoint ou da tela.
+4. Conferir status, mensagem ou elemento visivel esperado.
 
-## Evidência esperada
+## Evidencia esperada
 
-A evidência deve aparecer no relatório Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.
+A evidencia deve aparecer no relatorio Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.

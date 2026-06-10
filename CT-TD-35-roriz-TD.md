@@ -1,31 +1,39 @@
-# CT-TD-35 - Tabela de Decisão - Logout
+# CT-TD-35 - Tabela de Decisao - Logout
 
-| Campo | Conteúdo |
+| Campo | Conteudo |
 |---|---|
 | Identificador | CT-TD-35 |
 | Tipo | Aceite |
-| Técnica | Tabela de Decisão |
-| Entrada foco | autenticado + confirma saída |
-| Regra avaliada | Logout depende de sessão e confirmação. |
-| Responsável | Eduardo Heler de Oliveira Roriz |
+| Tecnica | Tabela de Decisao |
+| Entrada foco | sessao ativa + confirmacao de saida |
+| Regra avaliada | O resultado depende da combinacao entre as condicoes da tabela. |
+| Responsavel | Eduardo Heler de Oliveira Roriz |
 
 ## Modelagem
 
-A técnica foi aplicada quando o resultado depende da combinação de condições.
+Nesta tecnica, cada coluna representa uma regra de decisao. S = condicao verdadeira, N = condicao falsa e - = condicao que nao interfere naquela regra.
 
-| Regra | Combinação de condições | Valor usado no teste | Resultado esperado |
+| Condicao / Regra | CT01 | CT02 | CT03 |
 |---|---|---|---|
-| R1 | S/S | logado e confirma | tela pública |
-| R2 | S/N | logado e cancela | permanece logado |
-| R3 | N/- | sem sessão | botão login |
+| Usuario autenticado | S | S | N |
+| Usuario confirma alerta de saida | S | N | - |
+| Resultado esperado | Encerrar sessao | Manter sessao | Exibir area publica sem logout |
+
+## Casos derivados da tabela
+
+| Caso | Combinacao testada | Resultado esperado |
+|---|---|---|
+| CT01 | Usuario autenticado confirma sair | Encerrar sessao |
+| CT02 | Usuario autenticado cancela sair | Manter sessao |
+| CT03 | Usuario sem sessao | Exibir area publica sem logout |
 
 ## Passos do teste
 
-1. Preparar o estado inicial informado na modelagem.
-2. Informar exatamente o valor indicado na tabela.
-3. Executar a ação principal do endpoint ou da tela.
-4. Conferir status, mensagem ou elemento visível esperado.
+1. Preparar o estado inicial indicado no caso derivado.
+2. Aplicar a combinacao de condicoes da coluna correspondente.
+3. Executar a acao principal do endpoint ou da tela.
+4. Conferir status, mensagem ou elemento visivel esperado.
 
-## Evidência esperada
+## Evidencia esperada
 
-A evidência deve aparecer no relatório Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.
+A evidencia deve aparecer no relatorio Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.

@@ -1,31 +1,41 @@
-# CT-TD-29 - Tabela de Decisão - Painel médico
+# CT-TD-29 - Tabela de Decisao - Painel medico
 
-| Campo | Conteúdo |
+| Campo | Conteudo |
 |---|---|
 | Identificador | CT-TD-29 |
 | Tipo | Aceite |
-| Técnica | Tabela de Decisão |
-| Entrada foco | perfil + pedido aberto |
-| Regra avaliada | Painel mostra ações conforme perfil e existência de pedido. |
-| Responsável | Gabriel Mendonça da Costa |
+| Tecnica | Tabela de Decisao |
+| Entrada foco | perfil + pedido aberto + acao assumir |
+| Regra avaliada | O resultado depende da combinacao entre as condicoes da tabela. |
+| Responsavel | Gabriel Mendonca da Costa |
 
 ## Modelagem
 
-A técnica foi aplicada quando o resultado depende da combinação de condições.
+Nesta tecnica, cada coluna representa uma regra de decisao. S = condicao verdadeira, N = condicao falsa e - = condicao que nao interfere naquela regra.
 
-| Regra | Combinação de condições | Valor usado no teste | Resultado esperado |
-|---|---|---|---|
-| R1 | médico/pedido aberto | doctor + open | Assumir caso |
-| R2 | médico/sem pedido | doctor + nenhum | Nenhum pedido |
-| R3 | cuidador/pedido | caregiver | sem painel médico |
+| Condicao / Regra | CT01 | CT02 | CT03 | CT04 |
+|---|---|---|---|---|
+| Usuario autenticado | S | S | S | N |
+| Perfil medico | S | N | S | - |
+| Pedido aberto disponivel | S | S | N | - |
+| Resultado esperado | Permitir assumir pedido | Negar permissao | Mostrar painel sem pedido aberto | Solicitar login |
+
+## Casos derivados da tabela
+
+| Caso | Combinacao testada | Resultado esperado |
+|---|---|---|
+| CT01 | Medico autenticado com pedido aberto | Permitir assumir pedido |
+| CT02 | Cuidador autenticado com pedido aberto | Negar permissao |
+| CT03 | Medico autenticado sem pedido aberto | Mostrar painel sem pedido aberto |
+| CT04 | Usuario sem sessao | Solicitar login |
 
 ## Passos do teste
 
-1. Preparar o estado inicial informado na modelagem.
-2. Informar exatamente o valor indicado na tabela.
-3. Executar a ação principal do endpoint ou da tela.
-4. Conferir status, mensagem ou elemento visível esperado.
+1. Preparar o estado inicial indicado no caso derivado.
+2. Aplicar a combinacao de condicoes da coluna correspondente.
+3. Executar a acao principal do endpoint ou da tela.
+4. Conferir status, mensagem ou elemento visivel esperado.
 
-## Evidência esperada
+## Evidencia esperada
 
-A evidência deve aparecer no relatório Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.
+A evidencia deve aparecer no relatorio Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.

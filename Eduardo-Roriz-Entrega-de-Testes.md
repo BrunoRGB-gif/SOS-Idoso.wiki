@@ -113,16 +113,17 @@ pm.test("Resposta possui mensagem esperada", function () {
 Endpoint: `POST /api/logout e GET /api/bootstrap`
 Entrada foco da modelagem: `estado da sessão`.
 Regra testada: Após logout, o bootstrap deve retornar usuário nulo e não deve expor dados privados.
-| Condição / Regra | CT01 | CT02 | CT03 |
+| Condicao / Regra | CT01 | CT02 | CT03 |
 |---|---|---|---|
-| sid válido | S | N |
-| logout executado | N | S |
-| Resultado | bootstrap retorna usuário autenticado | bootstrap retorna user null |
+| Cookie de sessao valido | S | N | N |
+| Logout executado | N | S | N |
+| Resultado esperado | Bootstrap retorna usuario autenticado | Bootstrap retorna user null | Bootstrap retorna user null sem dados privados |
 
-| Caso | Partição/regra | Variação aplicada | Resultado esperado |
-|---|---|---|---|
-| CT01 | R1 - sessão válida | `{   "cookie": "sid válido" }` | 200 - dados do usuário no bootstrap |
-| CT02 | R2 - após logout | `{   "cookie": "sid removido" }` | 200 - user null |
+| Caso | Combinacao testada | Resultado esperado |
+|---|---|---|
+| CT01 | Cookie valido antes do logout | 200 - dados do usuario no bootstrap |
+| CT02 | Cookie removido apos logout | 200 - user null |
+| CT03 | Sem cookie de sessao | 200 - user null sem dados privados |
 
 Casos de teste com payload completo:
 
@@ -240,10 +241,17 @@ Arquivos de evidência:
 
 Condições: usuário autenticado e confirmação do alerta de saída. Resultado: sessão encerrada e tela pública exibida.
 
-| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+| Condicao / Regra | CT01 | CT02 | CT03 |
 |---|---|---|---|
-| CT01 | Logout confirmado pelo usuario autenticado | Cuidador logado clica em Sair e confirma o alerta | Sessao e encerrada e a tela publica volta a aparecer |
-| CT02 | Area logada apos logout | Usuario ja confirmou saida e retorna para a area publica | Botao Sair desaparece e acoes autenticadas nao ficam disponiveis |
+| Usuario autenticado | S | S | N |
+| Usuario confirma alerta de saida | S | N | - |
+| Resultado esperado | Encerrar sessao e voltar para area publica | Manter sessao ativa | Exibir area publica sem botao Sair |
+
+| Caso | Combinacao testada | Resposta perceptivel do sistema |
+|---|---|---|
+| CT01 | Cuidador logado clica em Sair e confirma o alerta | Sessao e encerrada e a tela publica volta a aparecer |
+| CT02 | Cuidador logado clica em Sair e cancela o alerta | Sessao permanece ativa |
+| CT03 | Usuario sem sessao | Botao Sair nao fica disponivel |
 
 #### Implementação Robot Framework + SeleniumLibrary
 

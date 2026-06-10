@@ -1,31 +1,42 @@
-# CT-TD-18 - Tabela de Decisão - Finalização anônima
+# CT-TD-18 - Tabela de Decisao - Finalizacao anonima
 
-| Campo | Conteúdo |
+| Campo | Conteudo |
 |---|---|
 | Identificador | CT-TD-18 |
-| Tipo | Controle de falha |
-| Técnica | Tabela de Decisão |
-| Entrada foco | triagem concluída + gotHelp |
-| Regra avaliada | Fluxo só finaliza corretamente após resposta de ajuda. |
-| Responsável | Bruno Ryan Gomes Barbosa |
+| Tipo | Aceite |
+| Tecnica | Tabela de Decisao |
+| Entrada foco | triagem concluida + resposta sobre ajuda |
+| Regra avaliada | O resultado depende da combinacao entre as condicoes da tabela. |
+| Responsavel | Bruno Ryan Gomes Barbosa |
 
 ## Modelagem
 
-A técnica foi aplicada quando o resultado depende da combinação de condições.
+Nesta tecnica, cada coluna representa uma regra de decisao. S = condicao verdadeira, N = condicao falsa e - = condicao que nao interfere naquela regra.
 
-| Regra | Combinação de condições | Valor usado no teste | Resultado esperado |
-|---|---|---|---|
-| R1 | S/sim | triagem concluída e Sim | volta à tela inicial |
-| R2 | S/nao | triagem concluída e Ainda não | mostra ações de suporte |
-| R3 | N/- | triagem não concluída | não finaliza |
+| Condicao / Regra | CT01 | CT02 | CT03 | CT04 |
+|---|---|---|---|---|
+| Triagem concluida | S | S | S | N |
+| Usuario respondeu que conseguiu ajuda | S | N | N | - |
+| Usuario respondeu que nao conseguiu ajuda | N | S | N | - |
+| Resposta sobre ajuda ausente | N | N | S | - |
+| Resultado esperado | Encerrar e voltar ao inicio | Mostrar opcoes de continuidade | Manter pergunta obrigatoria | Nao exibir finalizacao |
+
+## Casos derivados da tabela
+
+| Caso | Combinacao testada | Resultado esperado |
+|---|---|---|
+| CT01 | Triagem concluida e resposta Sim | Encerrar e voltar ao inicio |
+| CT02 | Triagem concluida e resposta Ainda nao | Mostrar opcoes de continuidade |
+| CT03 | Triagem concluida sem resposta | Manter pergunta obrigatoria |
+| CT04 | Triagem nao concluida | Nao exibir finalizacao |
 
 ## Passos do teste
 
-1. Preparar o estado inicial informado na modelagem.
-2. Informar exatamente o valor indicado na tabela.
-3. Executar a ação principal do endpoint ou da tela.
-4. Conferir status, mensagem ou elemento visível esperado.
+1. Preparar o estado inicial indicado no caso derivado.
+2. Aplicar a combinacao de condicoes da coluna correspondente.
+3. Executar a acao principal do endpoint ou da tela.
+4. Conferir status, mensagem ou elemento visivel esperado.
 
-## Evidência esperada
+## Evidencia esperada
 
-A evidência deve aparecer no relatório Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.
+A evidencia deve aparecer no relatorio Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.
