@@ -14,8 +14,8 @@ Esta página apresenta a FMEA de produto do sistema SOS Idoso. A análise consid
 | Coluna | Explicação |
 |---|---|
 | Integrante | Pessoa do grupo responsável pela análise daquele modo de falha. |
-| Função | O que aquela parte do sistema deve fazer. Exemplo: registrar uma ocorrência. |
-| Modo de falha | O que pode dar errado nessa função. Exemplo: o sistema permitir registrar ocorrência sem descrição. |
+| Funcao | O que aquela parte do sistema deve fazer. Exemplo: registrar uma ocorrencia. |
+| Modo de falha | O que pode dar errado nessa funcao. Exemplo: o sistema permitir registrar ocorrencia sem descricao. |
 | Efeito | O problema causado se essa falha acontecer. Exemplo: a equipe recebe uma ocorrência incompleta e não entende qual ajuda o idoso precisa. |
 | Causa | O motivo provável da falha. Exemplo: falta de validação do campo descrição. |
 | Severidade | O quanto a falha é grave. Quanto maior a nota, maior o impacto para o usuário ou para o atendimento. |
@@ -26,7 +26,7 @@ Esta página apresenta a FMEA de produto do sistema SOS Idoso. A análise consid
 
 ## Tabela FMEA
 
-| Integrante | Função | Modo de falha | Efeito | Causa | Severidade | Ocorrência | Detecção | RPN | Ação de controle |
+| Integrante | Funcao | Modo de falha | Efeito | Causa | Severidade | Ocorrencia | Deteccao | RPN | Acao de controle |
 |---|---|---|---|---|---|---|---|---|---|
 | Diogo de Sousa Sanção | Cadastro de conta | Sistema aceita e-mail sem formato válido | Conta fica com contato incorreto | Validação de formato ausente | 7 | 4 | 3 | 84 | Testar e-mail sem @ e e-mail válido |
 | Diogo de Sousa Sanção | Cadastro de conta | Sistema aceita senha com menos de 6 caracteres | Conta fica vulnerável | Regra mínima de senha não aplicada | 8 | 3 | 4 | 96 | Testar senha com 5 e 6 caracteres |
@@ -72,7 +72,7 @@ A matriz abaixo mostra a prioridade dos riscos usando a relação entre severida
 
 ## Riscos priorizados
 
-| Função | Modo de falha | RPN | Prioridade |
+| Funcao | Modo de falha | RPN | Prioridade |
 |---|---|---|---|
 | Sessão | Sessão continua válida após logout | 135 | Alta |
 | Rede de cuidado | Sistema aceita contato sem telefone | 128 | Alta |
