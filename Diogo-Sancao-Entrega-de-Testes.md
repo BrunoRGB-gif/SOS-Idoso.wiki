@@ -224,10 +224,10 @@ pm.test("Resposta possui mensagem esperada", function () {
 
 Campo analisado: senha. Borda inferior: 5 caracteres inválido, 6 caracteres válido.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | Conta válida entra na área da equipe; senha curta mantém o campo inválido. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Senha valida no limite aceito | Nome preenchido, e-mail valido, perfil familiar e senha com pelo menos 6 caracteres | Conta e criada e a area da equipe fica visivel |
+| CT02 | Senha curta abaixo do minimo | Nome preenchido, e-mail valido, perfil familiar e senha com menos de 6 caracteres | Navegador mantem o campo senha invalido e impede o cadastro |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -248,8 +248,8 @@ robot -d evidencias/robot/diogo-sancao-cadastro_conta tests/robot/diogo-sancao-c
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Conta válida entra na área da equipe; senha curta mantém o campo inválido. | Conta válida entra na área da equipe; senha curta mantém o campo inválido. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Conta e criada e a area da equipe fica visivel | Conta e criada e a area da equipe fica visivel | Aprovado |
+| CT02 | Navegador mantem o campo senha invalido e impede o cadastro | Navegador mantem o campo senha invalido e impede o cadastro | Aprovado |
 
 Arquivos de evidência:
 
@@ -265,10 +265,10 @@ Arquivos de evidência:
 
 Entrada analisada: par e-mail/senha. Partições: par válido e par inválido.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | Login válido abre a área da equipe; senha inválida exibe erro perceptível. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | E-mail cadastrado com senha correta | E-mail de cuidador existente e senha correta | Login e realizado e a area da equipe aparece |
+| CT02 | E-mail cadastrado com senha incorreta | E-mail de cuidador existente e senha errada | Sistema mantem o usuario fora da area logada e exibe erro de senha |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -289,8 +289,8 @@ robot -d evidencias/robot/diogo-sancao-login_area_equipe tests/robot/diogo-sanca
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Login válido abre a área da equipe; senha inválida exibe erro perceptível. | Login válido abre a área da equipe; senha inválida exibe erro perceptível. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Login e realizado e a area da equipe aparece | Login e realizado e a area da equipe aparece | Aprovado |
+| CT02 | Sistema mantem o usuario fora da area logada e exibe erro de senha | Sistema mantem o usuario fora da area logada e exibe erro de senha | Aprovado |
 
 Arquivos de evidência:
 

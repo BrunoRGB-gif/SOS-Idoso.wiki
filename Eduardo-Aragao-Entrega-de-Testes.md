@@ -233,10 +233,10 @@ pm.test("Resposta possui mensagem esperada", function () {
 
 Condições: idoso cadastrado, triagem concluída e resposta 'Ainda não' selecionada. Só com essas condições o botão Salvar ocorrência fica disponível.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | Ocorrência é salva no histórico; sem resposta de ajuda o sistema não mostra ação de salvar. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Ocorrencia autenticada com resposta de ajuda informada | Idoso cadastrado, triagem concluida e resposta Ainda nao selecionada | Botao de salvar ocorrencia aparece e o historico e atualizado apos o salvamento |
+| CT02 | Ocorrencia sem resposta sobre ajuda | Idoso cadastrado e triagem concluida, mas sem escolher Sim ou Ainda nao | Sistema nao mostra a acao Salvar no historico |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -257,8 +257,8 @@ robot -d evidencias/robot/eduardo-aragao-nova_ocorrencia tests/robot/eduardo-ara
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Ocorrência é salva no histórico; sem resposta de ajuda o sistema não mostra ação de salvar. | Ocorrência é salva no histórico; sem resposta de ajuda o sistema não mostra ação de salvar. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Botao de salvar ocorrencia aparece e o historico e atualizado apos o salvamento | Botao de salvar ocorrencia aparece e o historico e atualizado apos o salvamento | Aprovado |
+| CT02 | Sistema nao mostra a acao Salvar no historico | Sistema nao mostra a acao Salvar no historico | Aprovado |
 
 Arquivos de evidência:
 
@@ -274,10 +274,10 @@ Arquivos de evidência:
 
 Condições: usuário autenticado, idoso selecionado, triagem concluída e ajuda não conseguida. Resultado: botão Pedir ajuda médica disponível.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | Pedido aparece na área da equipe e fica disponível ao painel médico. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Pedido medico apos ocorrencia autenticada | Idoso cadastrado, triagem concluida e pedido enviado pelo botao Pedir ajuda medica | Area da equipe mostra a secao de pedidos |
+| CT02 | Ajuda nao conseguida na finalizacao | Usuario marca Ainda nao na pergunta sobre ajuda | Botao Pedir ajuda medica permanece disponivel |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -298,8 +298,8 @@ robot -d evidencias/robot/eduardo-aragao-pedido_medico tests/robot/eduardo-araga
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Pedido aparece na área da equipe e fica disponível ao painel médico. | Pedido aparece na área da equipe e fica disponível ao painel médico. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Area da equipe mostra a secao de pedidos | Area da equipe mostra a secao de pedidos | Aprovado |
+| CT02 | Botao Pedir ajuda medica permanece disponivel | Botao Pedir ajuda medica permanece disponivel | Aprovado |
 
 Arquivos de evidência:
 

@@ -199,10 +199,10 @@ pm.test("Resposta possui mensagem esperada", function () {
 
 Entrada analisada: existência de ocorrência para o idoso. Partições: com ocorrência e sem ocorrência.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | Histórico lista registros do idoso ou informa que não há ocorrência. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Historico acessado por usuario autenticado | Cuidador logado clica no menu Historico | Tela de historico e exibida com registros ou mensagem de ausencia de ocorrencia |
+| CT02 | Historico com ocorrencia disponivel para detalhe | Cuidador abre o historico e existe botao para visualizar ocorrencia | Sistema mostra a tela de detalhe da ocorrencia; se nao houver registro, mostra mensagem de lista vazia |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -223,8 +223,8 @@ robot -d evidencias/robot/eduardo-roriz-historico_ocorrencias tests/robot/eduard
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Histórico lista registros do idoso ou informa que não há ocorrência. | Histórico lista registros do idoso ou informa que não há ocorrência. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Tela de historico e exibida com registros ou mensagem de ausencia de ocorrencia | Tela de historico e exibida com registros ou mensagem de ausencia de ocorrencia | Aprovado |
+| CT02 | Sistema mostra a tela de detalhe da ocorrencia; se nao houver registro, mostra mensagem de lista vazia | Sistema mostra a tela de detalhe da ocorrencia; se nao houver registro, mostra mensagem de lista vazia | Aprovado |
 
 Arquivos de evidência:
 
@@ -240,10 +240,10 @@ Arquivos de evidência:
 
 Condições: usuário autenticado e confirmação do alerta de saída. Resultado: sessão encerrada e tela pública exibida.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | Tela pública aparece e ações autenticadas não ficam disponíveis. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Logout confirmado pelo usuario autenticado | Cuidador logado clica em Sair e confirma o alerta | Sessao e encerrada e a tela publica volta a aparecer |
+| CT02 | Area logada apos logout | Usuario ja confirmou saida e retorna para a area publica | Botao Sair desaparece e acoes autenticadas nao ficam disponiveis |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -264,8 +264,8 @@ robot -d evidencias/robot/eduardo-roriz-logout_interface tests/robot/eduardo-ror
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Tela pública aparece e ações autenticadas não ficam disponíveis. | Tela pública aparece e ações autenticadas não ficam disponíveis. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Sessao e encerrada e a tela publica volta a aparecer | Sessao e encerrada e a tela publica volta a aparecer | Aprovado |
+| CT02 | Botao Sair desaparece e acoes autenticadas nao ficam disponiveis | Botao Sair desaparece e acoes autenticadas nao ficam disponiveis | Aprovado |
 
 Arquivos de evidência:
 

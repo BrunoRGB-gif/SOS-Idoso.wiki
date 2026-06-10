@@ -268,10 +268,10 @@ pm.test("Resposta possui mensagem esperada", function () {
 
 Condições: relato contém palavra-chave de queda; usuário responde às perguntas da triagem. Resultado esperado: tela de orientação visível com ações de primeiros socorros.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | A interface mostra o caso Queda, o passo da triagem e depois a área de orientação. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Relato publico com palavra-chave de queda | Usuario informa que a avo caiu no banheiro e sente dor | Interface identifica o caso como Queda e mostra o primeiro passo da triagem |
+| CT02 | Relato de queda com respostas negativas na triagem | Usuario responde Nao para as perguntas exibidas | Sistema conclui a triagem e mostra a area de orientacao com acoes recomendadas |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -292,8 +292,8 @@ robot -d evidencias/robot/bruno-ryan-triagem_publica tests/robot/bruno-ryan-tria
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | A interface mostra o caso Queda, o passo da triagem e depois a área de orientação. | A interface mostra o caso Queda, o passo da triagem e depois a área de orientação. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Interface identifica o caso como Queda e mostra o primeiro passo da triagem | Interface identifica o caso como Queda e mostra o primeiro passo da triagem | Aprovado |
+| CT02 | Sistema conclui a triagem e mostra a area de orientacao com acoes recomendadas | Sistema conclui a triagem e mostra a area de orientacao com acoes recomendadas | Aprovado |
 
 Arquivos de evidência:
 
@@ -309,10 +309,10 @@ Arquivos de evidência:
 
 Entrada analisada: resposta da pergunta 'Você conseguiu ajuda?'. Partições: sim, nao e ausência de resposta.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | A resposta Sim encerra o fluxo e a tela inicial volta a ficar visível. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Finalizacao antes da confirmacao de ajuda | Usuario chega a tela final depois de responder a triagem | Botao Sim da pergunta sobre ajuda fica disponivel |
+| CT02 | Ajuda confirmada pelo usuario | Usuario clica em Sim na pergunta Voce conseguiu ajuda? | Fluxo anonimo e encerrado e a tela inicial volta a aparecer |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -333,8 +333,8 @@ robot -d evidencias/robot/bruno-ryan-finalizacao_anonima tests/robot/bruno-ryan-
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | A resposta Sim encerra o fluxo e a tela inicial volta a ficar visível. | A resposta Sim encerra o fluxo e a tela inicial volta a ficar visível. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Botao Sim da pergunta sobre ajuda fica disponivel | Botao Sim da pergunta sobre ajuda fica disponivel | Aprovado |
+| CT02 | Fluxo anonimo e encerrado e a tela inicial volta a aparecer | Fluxo anonimo e encerrado e a tela inicial volta a aparecer | Aprovado |
 
 Arquivos de evidência:
 

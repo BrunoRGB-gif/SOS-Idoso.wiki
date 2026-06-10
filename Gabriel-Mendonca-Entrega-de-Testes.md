@@ -207,10 +207,10 @@ pm.test("Resposta possui mensagem esperada", function () {
 
 Entrada analisada: perfil logado. Partições: médico pode acessar/assumir; outros perfis não devem assumir.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | Painel médico é exibido e o pedido passa para atendimento quando assumido. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Perfil medico autenticado | Usuario medico entra na area da equipe | Painel medico e exibido com os pedidos da plataforma |
+| CT02 | Pedido aberto disponivel para o medico | Medico abre um pedido e existe botao para assumir | Sistema registra Caso assumido; se nao houver pedido aberto, mostra estado sem pedido |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -231,8 +231,8 @@ robot -d evidencias/robot/gabriel-mendonca-painel_medico_assumir tests/robot/gab
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Painel médico é exibido e o pedido passa para atendimento quando assumido. | Painel médico é exibido e o pedido passa para atendimento quando assumido. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Painel medico e exibido com os pedidos da plataforma | Painel medico e exibido com os pedidos da plataforma | Aprovado |
+| CT02 | Sistema registra Caso assumido; se nao houver pedido aberto, mostra estado sem pedido | Sistema registra Caso assumido; se nao houver pedido aberto, mostra estado sem pedido | Aprovado |
 
 Arquivos de evidência:
 
@@ -248,10 +248,10 @@ Arquivos de evidência:
 
 Campo analisado: mensagem. Borda: vazio inválido, texto preenchido válido.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | Mensagem vazia é bloqueada; mensagem preenchida aparece como enviada. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Mensagem medica preenchida | Medico seleciona pedido e digita orientacao no campo de mensagem | Sistema envia a mensagem e exibe confirmacao de envio |
+| CT02 | Mensagem medica vazia | Medico seleciona pedido e tenta enviar sem digitar texto | Navegador mantem o foco no campo mensagem e impede o envio vazio |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -272,8 +272,8 @@ robot -d evidencias/robot/gabriel-mendonca-resposta_medica tests/robot/gabriel-m
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Mensagem vazia é bloqueada; mensagem preenchida aparece como enviada. | Mensagem vazia é bloqueada; mensagem preenchida aparece como enviada. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Sistema envia a mensagem e exibe confirmacao de envio | Sistema envia a mensagem e exibe confirmacao de envio | Aprovado |
+| CT02 | Navegador mantem o foco no campo mensagem e impede o envio vazio | Navegador mantem o foco no campo mensagem e impede o envio vazio | Aprovado |
 
 Arquivos de evidência:
 

@@ -235,10 +235,10 @@ pm.test("Resposta possui mensagem esperada", function () {
 
 Campo analisado: contato de emergência e idade válida. O teste positivo preenche nome, idade e contato; o negativo deixa contato vazio.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | Idoso aparece na tela quando válido; campo contato fica inválido quando vazio. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Cadastro de idoso com campos obrigatorios preenchidos | Nome informado, idade valida e contato prioritario preenchido | Idoso cadastrado aparece na lista da area da equipe |
+| CT02 | Cadastro de idoso sem contato prioritario | Nome informado, idade valida e campo de contato vazio | Navegador mantem o campo contato invalido e impede o cadastro |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -259,8 +259,8 @@ robot -d evidencias/robot/arthur-eduardo-cadastro_idoso tests/robot/arthur-eduar
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Idoso aparece na tela quando válido; campo contato fica inválido quando vazio. | Idoso aparece na tela quando válido; campo contato fica inválido quando vazio. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Idoso cadastrado aparece na lista da area da equipe | Idoso cadastrado aparece na lista da area da equipe | Aprovado |
+| CT02 | Navegador mantem o campo contato invalido e impede o cadastro | Navegador mantem o campo contato invalido e impede o cadastro | Aprovado |
 
 Arquivos de evidência:
 
@@ -276,10 +276,10 @@ Arquivos de evidência:
 
 Entrada analisada: telefone do contato. Partições: telefone preenchido e telefone vazio.
 
-| Caso | Interação do usuário | Resposta perceptível do sistema |
-|---|---|---|
-| CT01 | Fluxo válido executado na tela | Contato válido aparece na rede; telefone vazio bloqueia envio. |
-| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
+| Caso | Classe de entrada/interacao | Dados ou condicao usada na tela | Resposta perceptivel do sistema |
+|---|---|---|---|
+| CT01 | Contato da rede com telefone preenchido | Nome do contato, papel selecionado e telefone informado | Contato aparece na rede de cuidado do idoso |
+| CT02 | Contato da rede sem telefone | Nome do contato e papel selecionado, mas telefone vazio | Navegador mantem o campo telefone invalido e impede o envio |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
@@ -300,8 +300,8 @@ robot -d evidencias/robot/arthur-eduardo-rede_cuidado tests/robot/arthur-eduardo
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Contato válido aparece na rede; telefone vazio bloqueia envio. | Contato válido aparece na rede; telefone vazio bloqueia envio. | Aprovado |
-| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
+| CT01 | Contato aparece na rede de cuidado do idoso | Contato aparece na rede de cuidado do idoso | Aprovado |
+| CT02 | Navegador mantem o campo telefone invalido e impede o envio | Navegador mantem o campo telefone invalido e impede o envio | Aprovado |
 
 Arquivos de evidência:
 
