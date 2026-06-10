@@ -79,7 +79,13 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Body JSON:
+
+| Campo | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| name | string | Sim | Nome do idoso. |
+| age | number | Sim | Idade do idoso. Deve ser maior que zero. |
+| emergencyContact | string | Sim | Contato prioritario para emergencia. |
 
 Respostas documentadas:
 
@@ -184,7 +190,14 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Body JSON:
+
+| Campo | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| elderId | number/string | Sim | Identificador do idoso ao qual o contato sera vinculado. |
+| name | string | Sim | Nome da pessoa da rede de cuidado. |
+| role | string | Sim | Papel da pessoa, como medico, cuidador ou familiar. |
+| phone | string | Sim | Telefone de contato. |
 
 Respostas documentadas:
 

@@ -68,7 +68,16 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Body JSON:
+
+| Campo | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| elderId | number/string | Sim | Identificador do idoso relacionado a ocorrencia. |
+| instructionId | string | Sim | Orientacao ou triagem que originou a ocorrencia. |
+| severity | string | Sim | Severidade da ocorrencia. |
+| symptoms | string | Sim | Sintomas ou descricao do ocorrido. |
+| actions | array/string | Sim | Acoes recomendadas ou realizadas. |
+| outcome | string | Sim | Resultado informado no fluxo, como ajuda conseguida ou nao conseguida. |
 
 Respostas documentadas:
 
@@ -181,7 +190,15 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Body JSON:
+
+| Campo | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| elderId | number/string | Sim | Identificador do idoso associado ao pedido. |
+| occurrenceId | number/string | Nao | Identificador da ocorrencia que originou o pedido, quando existir. |
+| description | string | Sim | Descricao do caso para avaliacao medica. |
+| latitude | number/null | Nao | Latitude informada pelo navegador, quando disponivel. |
+| longitude | number/null | Nao | Longitude informada pelo navegador, quando disponivel. |
 
 Respostas documentadas:
 

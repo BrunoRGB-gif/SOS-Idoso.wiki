@@ -74,7 +74,14 @@ Headers:
 |---|---|
 | Content-Type | application/json |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Body JSON:
+
+| Campo | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| name | string | Sim | Nome do usuario que sera cadastrado. |
+| email | string | Sim | E-mail usado para login. Deve estar em formato valido e nao pode estar repetido. |
+| password | string | Sim | Senha da conta. Deve respeitar o tamanho minimo definido pelo sistema. |
+| profileType | string | Sim | Perfil inicial do usuario, como `family`, `caregiver` ou `doctor`. |
 
 Respostas documentadas:
 
@@ -173,7 +180,14 @@ Headers:
 |---|---|
 | Content-Type | application/json |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Body JSON:
+
+| Campo | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| email | string | Sim | E-mail cadastrado do usuario. |
+| password | string | Sim | Senha informada para autenticacao. |
+
+Observacao: a resposta de sucesso retorna os dados de bootstrap da sessao autenticada.
 
 Respostas documentadas:
 

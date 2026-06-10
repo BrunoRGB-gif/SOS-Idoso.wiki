@@ -52,7 +52,13 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Parametro de rota:
+
+| Parametro | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| id | number/string | Sim | Identificador do pedido medico a ser assumido. |
+
+Body JSON: nao ha body obrigatorio para assumir o pedido. A acao depende da sessao autenticada e do perfil medico.
 
 Respostas documentadas:
 
@@ -155,7 +161,17 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Parametro de rota:
+
+| Parametro | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| id | number/string | Sim | Identificador do pedido medico que recebera a mensagem. |
+
+Body JSON:
+
+| Campo | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| message | string | Sim | Texto da resposta medica. Nao pode ficar vazio. |
 
 Respostas documentadas:
 

@@ -64,7 +64,17 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Parametro de rota:
+
+| Parametro | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| id | number/string | Sim | Identificador do pedido medico que tera o status alterado. |
+
+Body JSON:
+
+| Campo | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| status | string | Sim | Novo status do pedido. Valores aceitos: `open`, `in_progress` ou `closed`. |
 
 Respostas documentadas:
 
@@ -150,7 +160,12 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Endpoint sem body obrigatorio.
+
+| Requisicao | Parametro | Descricao |
+|---|---|---|
+| POST /api/logout | cookie `sid` | Encerra a sessao autenticada atual. |
+| GET /api/bootstrap | cookie `sid` opcional | Retorna usuario autenticado quando a sessao e valida; retorna `user: null` quando nao ha sessao. |
 
 Respostas documentadas:
 

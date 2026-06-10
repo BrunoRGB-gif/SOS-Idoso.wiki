@@ -102,7 +102,15 @@ Headers:
 |---|---|
 | Content-Type | application/json |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Body JSON:
+
+| Campo | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| query | string | Sim | Relato informado pelo usuario no fluxo publico. |
+| matchedInstructionId | string | Sim | Tipo de orientacao encontrada pela triagem. |
+| severity | string | Sim | Severidade identificada para a ocorrencia. |
+| gotHelp | string | Sim | Resposta do usuario sobre ter conseguido ajuda: `sim` ou `nao`. |
+| actions | array/string | Sim | Acoes ou orientacoes apresentadas durante o fluxo. |
 
 Respostas documentadas:
 
@@ -216,7 +224,13 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+Body JSON:
+
+| Campo | Tipo | Obrigatorio | Descricao |
+|---|---|---|---|
+| elderId | number/string/null | Nao | Identificador do idoso quando a busca estiver vinculada a um cadastro. Pode ser nulo no fluxo publico. |
+| query | string | Sim | Texto pesquisado ou relato analisado. |
+| matchedInstructionId | string | Sim | Identificador da orientacao encontrada. |
 
 Respostas documentadas:
 
