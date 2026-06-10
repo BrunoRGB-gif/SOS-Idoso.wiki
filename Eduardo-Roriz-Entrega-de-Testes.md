@@ -2,7 +2,6 @@
 
 Projeto: SOS Idoso. Área de contribuição: Histórico, status e sessão. Base URL local: `http://localhost:3000`.
 
-> Correção aplicada após feedback: as modelagens abaixo deixam explícita a entrada analisada, os valores usados nos testes, os dados fixos válidos e a resposta esperada. Os testes de interface foram substituídos por scripts que interagem com a tela e validam respostas reais do sistema.
 
 ## Testes de API
 

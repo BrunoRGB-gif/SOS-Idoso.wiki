@@ -1,6 +1,6 @@
 # Modelagem
 
-Esta página reúne os casos de teste modelados pelo Grupo 4 após a revisão do feedback. As técnicas foram aplicadas com entradas específicas e valores concretos.
+Esta página reúne os casos de teste modelados pelo Grupo 4. As técnicas foram aplicadas com entradas específicas, valores concretos e respostas esperadas para cada cenário.
 
 ## Como as técnicas foram aplicadas
 

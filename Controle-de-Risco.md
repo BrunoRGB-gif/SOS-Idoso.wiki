@@ -8,7 +8,7 @@ As ações abaixo são testes de controle ligados diretamente aos modos de falha
 | TF02 | F2 - Sistema aceita senha com menos de 6 caracteres | Testar senha com 5 e 6 caracteres. | Sistema bloqueia a falha ou apresenta resposta esperada. |
 | TF03 | F3 - Sistema autentica senha incorreta | Testar senha incorreta. | Sistema bloqueia a falha ou apresenta resposta esperada. |
 | TF04 | F4 - Sessão continua válida após logout | Testar bootstrap após logout. | Sistema bloqueia a falha ou apresenta resposta esperada. |
-| TF05 | F5 - Erro de login não aparece para o usuário | Testar feedback visual de login inválido. | Sistema bloqueia a falha ou apresenta resposta esperada. |
+| TF05 | F5 - Erro de login não aparece para o usuário | Testar mensagem visual de login inválido. | Sistema bloqueia a falha ou apresenta resposta esperada. |
 | TF06 | F6 - Sistema aceita idade 0 ou negativa | Testar idade 0, 1 e 2. | Sistema bloqueia a falha ou apresenta resposta esperada. |
 | TF07 | F7 - Sistema salva idoso sem contato de emergência | Testar contato vazio. | Sistema bloqueia a falha ou apresenta resposta esperada. |
 | TF08 | F8 - Sistema salva idoso sem nome | Testar nome vazio. | Sistema bloqueia a falha ou apresenta resposta esperada. |
