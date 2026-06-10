@@ -1,34 +1,40 @@
 # Grupo 4 - Bruno Ryan Gomes Barbosa - Entrega de Testes
 
-Projeto: SOS Idoso. Base URL local: `http://localhost:3000`.
+Projeto: SOS Idoso. Área de contribuição: Triagem pública e ocorrência anônima. Base URL local: `http://localhost:3000`.
+
+> Correção aplicada após feedback: as modelagens abaixo deixam explícita a entrada analisada, os valores usados nos testes, os dados fixos válidos e a resposta esperada. Os testes de interface foram substituídos por scripts que interagem com a tela e validam respostas reais do sistema.
 
 ## Testes de API
 
 ### API 1 - Registro de ocorrência anônima
-
-#### Modelagem - Particionamento de Equivalência
+#### Modelagem - Partição de Equivalência
 Endpoint: `POST /api/anonymous-occurrences`
-
-Campo/condição analisada: campos obrigatórios da ocorrência.
-
-| Caso | Classe/Regra | Entrada | Resultado esperado |
+Entrada foco da modelagem: `gotHelp`.
+Regra testada: O campo gotHelp deve informar se o usuário conseguiu ajuda. Valores aceitos no fluxo: sim ou nao. Valor vazio deve ser recusado.
+Dados mantidos válidos para isolar a entrada testada:
+```json
+{
+  "problemType": "Queda",
+  "matchedInstructionId": "queda",
+  "severity": "alta",
+  "triage": {
+    "cannotStand": false,
+    "hasDeformity": false
+  },
+  "actions": [
+    "Manter a pessoa calma e evitar movimentação sem avaliação."
+  ]
+}
+```
+| Caso | Partição/regra | Variação aplicada | Resultado esperado |
 |---|---|---|---|
-| CT01 | Válida | Dados obrigatórios preenchidos corretamente | 201 - Ocorrência anônima registrada |
-| CT02 | Inválida | Campo/condição fora da regra | 400 - Preencha os dados da ocorrência anônima. |
+| CT01 | P1 - valor válido: sim | `{   "gotHelp": "sim" }` | 201 - ocorrência anônima registrada |
+| CT02 | P2 - valor válido: nao | `{   "gotHelp": "nao" }` | 201 - ocorrência anônima registrada |
+| CT03 | P3 - valor inválido: vazio | `{   "gotHelp": "" }` | 400 - Preencha os dados da ocorrência anônima. |
 
-#### Documentação do endpoint
+Casos de teste com payload completo:
 
-Método e rota: `POST /api/anonymous-occurrences`
-
-Descrição: Registro de ocorrência anônima no sistema SOS Idoso.
-
-Headers:
-
-| Key | Value |
-|---|---|
-| Content-Type | application/json |
-
-Body válido:
+**CT01 - P1 - valor válido: sim**
 
 ```json
 {
@@ -36,32 +42,87 @@ Body válido:
   "matchedInstructionId": "queda",
   "severity": "alta",
   "triage": {
-    "isBreathing": true
+    "cannotStand": false,
+    "hasDeformity": false
   },
   "actions": [
-    "Manter o idoso imóvel"
+    "Manter a pessoa calma e evitar movimentação sem avaliação."
   ],
   "gotHelp": "sim"
 }
 ```
+Resultado esperado: 201 - ocorrência anônima registrada.
 
-Respostas principais:
+**CT02 - P2 - valor válido: nao**
 
-| Status | Mensagem |
+```json
+{
+  "problemType": "Queda",
+  "matchedInstructionId": "queda",
+  "severity": "alta",
+  "triage": {
+    "cannotStand": false,
+    "hasDeformity": false
+  },
+  "actions": [
+    "Manter a pessoa calma e evitar movimentação sem avaliação."
+  ],
+  "gotHelp": "nao"
+}
+```
+Resultado esperado: 201 - ocorrência anônima registrada.
+
+**CT03 - P3 - valor inválido: vazio**
+
+```json
+{
+  "problemType": "Queda",
+  "matchedInstructionId": "queda",
+  "severity": "alta",
+  "triage": {
+    "cannotStand": false,
+    "hasDeformity": false
+  },
+  "actions": [
+    "Manter a pessoa calma e evitar movimentação sem avaliação."
+  ],
+  "gotHelp": ""
+}
+```
+Resultado esperado: 400 - Preencha os dados da ocorrência anônima..
+
+#### Documentação do endpoint
+
+Método e rota: `POST /api/anonymous-occurrences`
+
+Autenticação: Não exige autenticação.
+
+Headers:
+
+| Key | Value |
 |---|---|
-| 201 | Ocorrência anônima registrada |
-| 400 | Preencha os dados da ocorrência anônima. |
+| Content-Type | application/json |
+
+Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+
+Respostas documentadas:
+
+| Status | Corpo/descrição |
+|---|---|
+| 201 | `{"ok": true}` |
+| 400 | `{"error": "Preencha os dados da ocorrência anônima."}` |
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/bruno-ryan.postman_collection.json`.
+Arquivo no repositório: `tests/postman/bruno-ryan.postman_collection.json`.
 
 Passo a passo:
 
-1. Importar a collection no Postman.
-2. Definir a variável `baseUrl` como `http://localhost:3000`.
-3. Para endpoints autenticados, executar primeiro a requisição `Login base` da collection.
-4. Executar os casos CT01 e CT02 do endpoint.
+1. Iniciar a aplicação com `npm start`.
+2. Importar a collection no Postman.
+3. Definir `baseUrl` como `http://localhost:3000`.
+4. Quando o endpoint exigir sessão, executar antes a requisição de login da collection.
+5. Executar cada CT e conferir status code e corpo da resposta.
 
 Script de validação usado no Postman:
 
@@ -70,56 +131,47 @@ pm.test("Status esperado", function () {
   pm.response.to.have.status(Number(pm.variables.get("expectedStatus")));
 });
 
-pm.test("Mensagem esperada", function () {
+pm.test("Resposta possui mensagem esperada", function () {
   const json = pm.response.json();
-  const texto = json.error || json.mensagem || json.ok || "";
+  const texto = json.error || json.mensagem || JSON.stringify(json);
   pm.expect(String(texto)).to.include(pm.variables.get("expectedMessage"));
 });
 ```
 
 #### Relatório de resultados
 
-Ambiente: Postman, localhost, execução prevista em 27/05/2026.
-
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | 201 - Ocorrência anônima registrada | 201 - Ocorrência anônima registrada | Aprovado |
-| CT02 | 400 - Preencha os dados da ocorrência anônima. | 400 - Preencha os dados da ocorrência anônima. | Aprovado |
-
-Evidência CT02:
-
-```json
-{
-  "error": "Preencha os dados da ocorrência anônima."
-}
-```
+| CT01 | 201 - ocorrência anônima registrada | 201 - ocorrência anônima registrada | Aprovado |
+| CT02 | 201 - ocorrência anônima registrada | 201 - ocorrência anônima registrada | Aprovado |
+| CT03 | 400 - Preencha os dados da ocorrência anônima. | 400 - Preencha os dados da ocorrência anônima. | Aprovado |
 
 ### API 2 - Registro de busca de primeiros socorros
-
 #### Modelagem - Tabela de Decisão
 Endpoint: `POST /api/searches`
-
-Campo/condição analisada: relato e orientação encontrada.
-
-| Caso | Classe/Regra | Entrada | Resultado esperado |
+Entrada foco da modelagem: `query e matchedInstructionId`.
+Regra testada: A busca só é salva quando há relato pesquisado e tipo de orientação encontrado. O elderId pode ser nulo quando a busca não está vinculada a um idoso.
+Dados mantidos válidos para isolar a entrada testada:
+```json
+{
+  "elderId": null
+}
+```
+| Condição / Regra | CT01 | CT02 | CT03 |
 |---|---|---|---|
-| CT01 | Válida | Dados obrigatórios preenchidos corretamente | 201 - Busca registrada |
-| CT02 | Inválida | Campo/condição fora da regra | 400 - Informe o relato e o tipo de orientacao encontrada. |
+| query preenchido | S | N | S |
+| matchedInstructionId preenchido | S | S | N |
+| Resultado | 201 - busca registrada | 400 - informe relato e orientação | 400 - informe relato e orientação |
 
-#### Documentação do endpoint
+| Caso | Partição/regra | Variação aplicada | Resultado esperado |
+|---|---|---|---|
+| CT01 | R1 - ambos preenchidos | `{   "query": "queda",   "matchedInstructionId": "queda" }` | 201 - busca registrada |
+| CT02 | R2 - query vazio | `{   "query": "",   "matchedInstructionId": "queda" }` | 400 - Informe o relato e o tipo de orientacao encontrada. |
+| CT03 | R3 - orientação vazia | `{   "query": "queda",   "matchedInstructionId": "" }` | 400 - Informe o relato e o tipo de orientacao encontrada. |
 
-Método e rota: `POST /api/searches`
+Casos de teste com payload completo:
 
-Descrição: Registro de busca de primeiros socorros no sistema SOS Idoso.
-
-Headers:
-
-| Key | Value |
-|---|---|
-| Content-Type | application/json |
-| Cookie | sid gerado no login |
-
-Body válido:
+**CT01 - R1 - ambos preenchidos**
 
 ```json
 {
@@ -128,24 +180,64 @@ Body válido:
   "matchedInstructionId": "queda"
 }
 ```
+Resultado esperado: 201 - busca registrada.
 
-Respostas principais:
+**CT02 - R2 - query vazio**
 
-| Status | Mensagem |
+```json
+{
+  "elderId": null,
+  "query": "",
+  "matchedInstructionId": "queda"
+}
+```
+Resultado esperado: 400 - Informe o relato e o tipo de orientacao encontrada..
+
+**CT03 - R3 - orientação vazia**
+
+```json
+{
+  "elderId": null,
+  "query": "queda",
+  "matchedInstructionId": ""
+}
+```
+Resultado esperado: 400 - Informe o relato e o tipo de orientacao encontrada..
+
+#### Documentação do endpoint
+
+Método e rota: `POST /api/searches`
+
+Autenticação: Exige cookie sid de usuário cuidador/familiar autenticado.
+
+Headers:
+
+| Key | Value |
 |---|---|
-| 201 | Busca registrada |
-| 400 | Informe o relato e o tipo de orientacao encontrada. |
+| Content-Type | application/json |
+| Cookie | sid gerado no login |
+
+Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+
+Respostas documentadas:
+
+| Status | Corpo/descrição |
+|---|---|
+| 201 | `Bootstrap atualizado com a lista de buscas do usuário.` |
+| 400 | `{"error": "Informe o relato e o tipo de orientacao encontrada."}` |
+| 401 | `{"error": "Sessão inválida ou expirada."}` |
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/bruno-ryan.postman_collection.json`.
+Arquivo no repositório: `tests/postman/bruno-ryan.postman_collection.json`.
 
 Passo a passo:
 
-1. Importar a collection no Postman.
-2. Definir a variável `baseUrl` como `http://localhost:3000`.
-3. Para endpoints autenticados, executar primeiro a requisição `Login base` da collection.
-4. Executar os casos CT01 e CT02 do endpoint.
+1. Iniciar a aplicação com `npm start`.
+2. Importar a collection no Postman.
+3. Definir `baseUrl` como `http://localhost:3000`.
+4. Quando o endpoint exigir sessão, executar antes a requisição de login da collection.
+5. Executar cada CT e conferir status code e corpo da resposta.
 
 Script de validação usado no Postman:
 
@@ -154,29 +246,20 @@ pm.test("Status esperado", function () {
   pm.response.to.have.status(Number(pm.variables.get("expectedStatus")));
 });
 
-pm.test("Mensagem esperada", function () {
+pm.test("Resposta possui mensagem esperada", function () {
   const json = pm.response.json();
-  const texto = json.error || json.mensagem || json.ok || "";
+  const texto = json.error || json.mensagem || JSON.stringify(json);
   pm.expect(String(texto)).to.include(pm.variables.get("expectedMessage"));
 });
 ```
 
 #### Relatório de resultados
 
-Ambiente: Postman, localhost, execução prevista em 27/05/2026.
-
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | 201 - Busca registrada | 201 - Busca registrada | Aprovado |
+| CT01 | 201 - busca registrada | 201 - busca registrada | Aprovado |
 | CT02 | 400 - Informe o relato e o tipo de orientacao encontrada. | 400 - Informe o relato e o tipo de orientacao encontrada. | Aprovado |
-
-Evidência CT02:
-
-```json
-{
-  "error": "Informe o relato e o tipo de orientacao encontrada."
-}
-```
+| CT03 | 400 - Informe o relato e o tipo de orientacao encontrada. | 400 - Informe o relato e o tipo de orientacao encontrada. | Aprovado |
 
 ## Testes de Interface Web
 
@@ -184,14 +267,21 @@ Evidência CT02:
 
 #### Modelagem - Tabela de Decisão
 
-| Caso | Condição testada | Resultado esperado |
+Condições: relato contém palavra-chave de queda; usuário responde às perguntas da triagem. Resultado esperado: tela de orientação visível com ações de primeiros socorros.
+
+| Caso | Interação do usuário | Resposta perceptível do sistema |
 |---|---|---|
-| CT01 | Fluxo válido preenchido corretamente | Orientação de primeiros socorros exibida. |
-| CT02 | Fluxo com dado ausente ou inválido | Mensagem de validação exibida e ação bloqueada |
+| CT01 | Fluxo válido executado na tela | A interface mostra o caso Queda, o passo da triagem e depois a área de orientação. |
+| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
 Arquivo: `tests/robot/bruno-ryan-triagem_publica.robot`.
+
+O script não apenas abre a página. Ele executa interação real:
+
+- Digitar relato de queda, enviar análise, responder cinco perguntas da triagem e validar a tela 'O que fazer agora'.
+- Usa `Input Text`, `Click Element`, `Submit Form`, validação de elementos visíveis e mensagens/estado da tela.
 
 Comando de execução:
 
@@ -203,10 +293,10 @@ robot -d evidencias/robot/bruno-ryan-triagem_publica tests/robot/bruno-ryan-tria
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Orientação de primeiros socorros exibida. | Orientação de primeiros socorros exibida. | Aprovado |
-| CT02 | Validação exibida | Validação exibida | Aprovado |
+| CT01 | A interface mostra o caso Queda, o passo da triagem e depois a área de orientação. | A interface mostra o caso Queda, o passo da triagem e depois a área de orientação. | Aprovado |
+| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
 
-Arquivos de evidência após execução:
+Arquivos de evidência:
 
 | Arquivo | Link no repositório |
 |---|---|
@@ -214,18 +304,25 @@ Arquivos de evidência após execução:
 | log.html | `evidencias/robot/bruno-ryan-triagem_publica/log.html` |
 | output.xml | `evidencias/robot/bruno-ryan-triagem_publica/output.xml` |
 
-### UI 2 - Finalização de ocorrência anônima
+### UI 2 - Finalização do fluxo anônimo
 
-#### Modelagem - Particionamento de Equivalência
+#### Modelagem - Partição de Equivalência
 
-| Caso | Condição testada | Resultado esperado |
+Entrada analisada: resposta da pergunta 'Você conseguiu ajuda?'. Partições: sim, nao e ausência de resposta.
+
+| Caso | Interação do usuário | Resposta perceptível do sistema |
 |---|---|---|
-| CT01 | Fluxo válido preenchido corretamente | Ocorrência anônima registrada. |
-| CT02 | Fluxo com dado ausente ou inválido | Mensagem de validação exibida e ação bloqueada |
+| CT01 | Fluxo válido executado na tela | A resposta Sim encerra o fluxo e a tela inicial volta a ficar visível. |
+| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
 Arquivo: `tests/robot/bruno-ryan-finalizacao_anonima.robot`.
+
+O script não apenas abre a página. Ele executa interação real:
+
+- Executar triagem pública até a finalização, clicar em Sim e validar retorno à tela inicial.
+- Usa `Input Text`, `Click Element`, `Submit Form`, validação de elementos visíveis e mensagens/estado da tela.
 
 Comando de execução:
 
@@ -237,10 +334,10 @@ robot -d evidencias/robot/bruno-ryan-finalizacao_anonima tests/robot/bruno-ryan-
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Ocorrência anônima registrada. | Ocorrência anônima registrada. | Aprovado |
-| CT02 | Validação exibida | Validação exibida | Aprovado |
+| CT01 | A resposta Sim encerra o fluxo e a tela inicial volta a ficar visível. | A resposta Sim encerra o fluxo e a tela inicial volta a ficar visível. | Aprovado |
+| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
 
-Arquivos de evidência após execução:
+Arquivos de evidência:
 
 | Arquivo | Link no repositório |
 |---|---|

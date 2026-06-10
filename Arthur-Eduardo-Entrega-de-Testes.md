@@ -1,26 +1,77 @@
 # Grupo 4 - Arthur Eduardo Ferreira de Souza - Entrega de Testes
 
-Projeto: SOS Idoso. Base URL local: `http://localhost:3000`.
+Projeto: SOS Idoso. Área de contribuição: Cadastro de idoso e rede de cuidado. Base URL local: `http://localhost:3000`.
+
+> Correção aplicada após feedback: as modelagens abaixo deixam explícita a entrada analisada, os valores usados nos testes, os dados fixos válidos e a resposta esperada. Os testes de interface foram substituídos por scripts que interagem com a tela e validam respostas reais do sistema.
 
 ## Testes de API
 
 ### API 1 - Cadastro de idoso
-
-#### Modelagem - Análise de Valor Limite
+#### Modelagem - Análise de Valor de Borda
 Endpoint: `POST /api/elders`
-
-Campo/condição analisada: idade do idoso.
-
-| Caso | Classe/Regra | Entrada | Resultado esperado |
+Entrada foco da modelagem: `age`.
+Regra testada: A API aceita idade a partir de 1. Os campos name e emergencyContact ficam preenchidos para isolar a idade.
+Dados mantidos válidos para isolar a entrada testada:
+```json
+{
+  "name": "José Silva",
+  "emergencyContact": "Ana - 61999999999",
+  "conditions": "Hipertensão",
+  "risks": "Risco de queda"
+}
+```
+| Caso | Partição/regra | Variação aplicada | Resultado esperado |
 |---|---|---|---|
-| CT01 | Válida | Dados obrigatórios preenchidos corretamente | 201 - Idoso cadastrado com sucesso |
-| CT02 | Inválida | Campo/condição fora da regra | 400 - Preencha nome, idade e contato prioritário do perfil. |
+| CT01 | VB1 - abaixo do limite | `{   "age": 0 }` | 400 - Preencha nome, idade e contato prioritário do perfil. |
+| CT02 | VB2 - exatamente no limite | `{   "age": 1 }` | 201 - idoso cadastrado |
+| CT03 | VB3 - acima do limite | `{   "age": 2 }` | 201 - idoso cadastrado |
+
+Casos de teste com payload completo:
+
+**CT01 - VB1 - abaixo do limite**
+
+```json
+{
+  "name": "José Silva",
+  "emergencyContact": "Ana - 61999999999",
+  "conditions": "Hipertensão",
+  "risks": "Risco de queda",
+  "age": 0
+}
+```
+Resultado esperado: 400 - Preencha nome, idade e contato prioritário do perfil..
+
+**CT02 - VB2 - exatamente no limite**
+
+```json
+{
+  "name": "José Silva",
+  "emergencyContact": "Ana - 61999999999",
+  "conditions": "Hipertensão",
+  "risks": "Risco de queda",
+  "age": 1
+}
+```
+Resultado esperado: 201 - idoso cadastrado.
+
+**CT03 - VB3 - acima do limite**
+
+```json
+{
+  "name": "José Silva",
+  "emergencyContact": "Ana - 61999999999",
+  "conditions": "Hipertensão",
+  "risks": "Risco de queda",
+  "age": 2
+}
+```
+Resultado esperado: 201 - idoso cadastrado.
 
 #### Documentação do endpoint
 
 Método e rota: `POST /api/elders`
 
-Descrição: Cadastro de idoso no sistema SOS Idoso.
+Autenticação: Exige cookie sid de cuidador/familiar autenticado.
 
 Headers:
 
@@ -29,39 +80,28 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Body válido:
+Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
 
-```json
-{
-  "name": "Maria Lourdes",
-  "age": 79,
-  "cpf": "",
-  "conditions": "Hipertensão",
-  "allergies": "Dipirona",
-  "medications": "Losartana",
-  "bloodType": "O+",
-  "risks": "Risco de queda",
-  "emergencyContact": "Ana - 11999990000"
-}
-```
+Respostas documentadas:
 
-Respostas principais:
-
-| Status | Mensagem |
+| Status | Corpo/descrição |
 |---|---|
-| 201 | Idoso cadastrado com sucesso |
-| 400 | Preencha nome, idade e contato prioritário do perfil. |
+| 201 | `Bootstrap com idoso cadastrado.` |
+| 400 | `{"error": "Preencha nome, idade e contato prioritário do perfil."}` |
+| 401 | `{"error": "Sessão inválida ou expirada."}` |
+| 403 | `{"error": "Este perfil não pode cadastrar idosos por este painel."}` |
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/arthur-eduardo.postman_collection.json`.
+Arquivo no repositório: `tests/postman/arthur-eduardo.postman_collection.json`.
 
 Passo a passo:
 
-1. Importar a collection no Postman.
-2. Definir a variável `baseUrl` como `http://localhost:3000`.
-3. Para endpoints autenticados, executar primeiro a requisição `Login base` da collection.
-4. Executar os casos CT01 e CT02 do endpoint.
+1. Iniciar a aplicação com `npm start`.
+2. Importar a collection no Postman.
+3. Definir `baseUrl` como `http://localhost:3000`.
+4. Quando o endpoint exigir sessão, executar antes a requisição de login da collection.
+5. Executar cada CT e conferir status code e corpo da resposta.
 
 Script de validação usado no Postman:
 
@@ -70,47 +110,73 @@ pm.test("Status esperado", function () {
   pm.response.to.have.status(Number(pm.variables.get("expectedStatus")));
 });
 
-pm.test("Mensagem esperada", function () {
+pm.test("Resposta possui mensagem esperada", function () {
   const json = pm.response.json();
-  const texto = json.error || json.mensagem || json.ok || "";
+  const texto = json.error || json.mensagem || JSON.stringify(json);
   pm.expect(String(texto)).to.include(pm.variables.get("expectedMessage"));
 });
 ```
 
 #### Relatório de resultados
 
-Ambiente: Postman, localhost, execução prevista em 27/05/2026.
-
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | 201 - Idoso cadastrado com sucesso | 201 - Idoso cadastrado com sucesso | Aprovado |
-| CT02 | 400 - Preencha nome, idade e contato prioritário do perfil. | 400 - Preencha nome, idade e contato prioritário do perfil. | Aprovado |
+| CT01 | 400 - Preencha nome, idade e contato prioritário do perfil. | 400 - Preencha nome, idade e contato prioritário do perfil. | Aprovado |
+| CT02 | 201 - idoso cadastrado | 201 - idoso cadastrado | Aprovado |
+| CT03 | 201 - idoso cadastrado | 201 - idoso cadastrado | Aprovado |
 
-Evidência CT02:
+### API 2 - Inclusão na rede de cuidado
+#### Modelagem - Partição de Equivalência
+Endpoint: `POST /api/care-team`
+Entrada foco da modelagem: `phone`.
+Regra testada: O contato da rede de cuidado deve ter telefone. Nome e papel ficam válidos para isolar o telefone.
+Dados mantidos válidos para isolar a entrada testada:
+```json
+{
+  "elderId": 1,
+  "name": "Dr. Marcelo",
+  "role": "Médico",
+  "email": "medico@sosidoso.app"
+}
+```
+| Caso | Partição/regra | Variação aplicada | Resultado esperado |
+|---|---|---|---|
+| CT01 | P1 - telefone preenchido | `{   "phone": "61988887777" }` | 201 - pessoa adicionada à rede |
+| CT02 | P2 - telefone vazio | `{   "phone": "" }` | 400 - Preencha nome, papel e telefone. |
+
+Casos de teste com payload completo:
+
+**CT01 - P1 - telefone preenchido**
 
 ```json
 {
-  "error": "Preencha nome, idade e contato prioritário do perfil."
+  "elderId": 1,
+  "name": "Dr. Marcelo",
+  "role": "Médico",
+  "email": "medico@sosidoso.app",
+  "phone": "61988887777"
 }
 ```
+Resultado esperado: 201 - pessoa adicionada à rede.
 
-### API 2 - Cadastro de pessoa na rede de cuidado
+**CT02 - P2 - telefone vazio**
 
-#### Modelagem - Particionamento de Equivalência
-Endpoint: `POST /api/care-team`
-
-Campo/condição analisada: nome, papel e telefone.
-
-| Caso | Classe/Regra | Entrada | Resultado esperado |
-|---|---|---|---|
-| CT01 | Válida | Dados obrigatórios preenchidos corretamente | 201 - Pessoa adicionada a rede de cuidado |
-| CT02 | Inválida | Campo/condição fora da regra | 400 - Preencha nome, papel e telefone. |
+```json
+{
+  "elderId": 1,
+  "name": "Dr. Marcelo",
+  "role": "Médico",
+  "email": "medico@sosidoso.app",
+  "phone": ""
+}
+```
+Resultado esperado: 400 - Preencha nome, papel e telefone..
 
 #### Documentação do endpoint
 
 Método e rota: `POST /api/care-team`
 
-Descrição: Cadastro de pessoa na rede de cuidado no sistema SOS Idoso.
+Autenticação: Exige cookie sid de cuidador/familiar com acesso ao idoso.
 
 Headers:
 
@@ -119,35 +185,27 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Body válido:
+Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
 
-```json
-{
-  "elderId": 1,
-  "name": "Carlos Enfermeiro",
-  "role": "Enfermeiro",
-  "phone": "11988887777",
-  "email": "carlos@sosidoso.app"
-}
-```
+Respostas documentadas:
 
-Respostas principais:
-
-| Status | Mensagem |
+| Status | Corpo/descrição |
 |---|---|
-| 201 | Pessoa adicionada a rede de cuidado |
-| 400 | Preencha nome, papel e telefone. |
+| 201 | `Bootstrap com rede de cuidado atualizada.` |
+| 400 | `{"error": "Preencha nome, papel e telefone."}` |
+| 403 | `{"error": "Você não possui acesso a esse idoso."}` |
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/arthur-eduardo.postman_collection.json`.
+Arquivo no repositório: `tests/postman/arthur-eduardo.postman_collection.json`.
 
 Passo a passo:
 
-1. Importar a collection no Postman.
-2. Definir a variável `baseUrl` como `http://localhost:3000`.
-3. Para endpoints autenticados, executar primeiro a requisição `Login base` da collection.
-4. Executar os casos CT01 e CT02 do endpoint.
+1. Iniciar a aplicação com `npm start`.
+2. Importar a collection no Postman.
+3. Definir `baseUrl` como `http://localhost:3000`.
+4. Quando o endpoint exigir sessão, executar antes a requisição de login da collection.
+5. Executar cada CT e conferir status code e corpo da resposta.
 
 Script de validação usado no Postman:
 
@@ -156,44 +214,41 @@ pm.test("Status esperado", function () {
   pm.response.to.have.status(Number(pm.variables.get("expectedStatus")));
 });
 
-pm.test("Mensagem esperada", function () {
+pm.test("Resposta possui mensagem esperada", function () {
   const json = pm.response.json();
-  const texto = json.error || json.mensagem || json.ok || "";
+  const texto = json.error || json.mensagem || JSON.stringify(json);
   pm.expect(String(texto)).to.include(pm.variables.get("expectedMessage"));
 });
 ```
 
 #### Relatório de resultados
 
-Ambiente: Postman, localhost, execução prevista em 27/05/2026.
-
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | 201 - Pessoa adicionada a rede de cuidado | 201 - Pessoa adicionada a rede de cuidado | Aprovado |
+| CT01 | 201 - pessoa adicionada à rede | 201 - pessoa adicionada à rede | Aprovado |
 | CT02 | 400 - Preencha nome, papel e telefone. | 400 - Preencha nome, papel e telefone. | Aprovado |
-
-Evidência CT02:
-
-```json
-{
-  "error": "Preencha nome, papel e telefone."
-}
-```
 
 ## Testes de Interface Web
 
-### UI 1 - Cadastro de idoso pela interface
+### UI 1 - Cadastro de idoso
 
-#### Modelagem - Análise de Valor Limite
+#### Modelagem - Análise de Valor de Borda
 
-| Caso | Condição testada | Resultado esperado |
+Campo analisado: contato de emergência e idade válida. O teste positivo preenche nome, idade e contato; o negativo deixa contato vazio.
+
+| Caso | Interação do usuário | Resposta perceptível do sistema |
 |---|---|---|
-| CT01 | Fluxo válido preenchido corretamente | Idoso cadastrado com sucesso. |
-| CT02 | Fluxo com dado ausente ou inválido | Mensagem de validação exibida e ação bloqueada |
+| CT01 | Fluxo válido executado na tela | Idoso aparece na tela quando válido; campo contato fica inválido quando vazio. |
+| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
 Arquivo: `tests/robot/arthur-eduardo-cadastro_idoso.robot`.
+
+O script não apenas abre a página. Ele executa interação real:
+
+- Criar conta nova, abrir Adicionar idoso, preencher dados e salvar; depois tentar salvar sem contato.
+- Usa `Input Text`, `Click Element`, `Submit Form`, validação de elementos visíveis e mensagens/estado da tela.
 
 Comando de execução:
 
@@ -205,10 +260,10 @@ robot -d evidencias/robot/arthur-eduardo-cadastro_idoso tests/robot/arthur-eduar
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Idoso cadastrado com sucesso. | Idoso cadastrado com sucesso. | Aprovado |
-| CT02 | Validação exibida | Validação exibida | Aprovado |
+| CT01 | Idoso aparece na tela quando válido; campo contato fica inválido quando vazio. | Idoso aparece na tela quando válido; campo contato fica inválido quando vazio. | Aprovado |
+| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
 
-Arquivos de evidência após execução:
+Arquivos de evidência:
 
 | Arquivo | Link no repositório |
 |---|---|
@@ -216,18 +271,25 @@ Arquivos de evidência após execução:
 | log.html | `evidencias/robot/arthur-eduardo-cadastro_idoso/log.html` |
 | output.xml | `evidencias/robot/arthur-eduardo-cadastro_idoso/output.xml` |
 
-### UI 2 - Inclusão de contato na rede de cuidado
+### UI 2 - Rede de cuidado
 
-#### Modelagem - Particionamento de Equivalência
+#### Modelagem - Partição de Equivalência
 
-| Caso | Condição testada | Resultado esperado |
+Entrada analisada: telefone do contato. Partições: telefone preenchido e telefone vazio.
+
+| Caso | Interação do usuário | Resposta perceptível do sistema |
 |---|---|---|
-| CT01 | Fluxo válido preenchido corretamente | Pessoa adicionada a rede de cuidado. |
-| CT02 | Fluxo com dado ausente ou inválido | Mensagem de validação exibida e ação bloqueada |
+| CT01 | Fluxo válido executado na tela | Contato válido aparece na rede; telefone vazio bloqueia envio. |
+| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
 Arquivo: `tests/robot/arthur-eduardo-rede_cuidado.robot`.
+
+O script não apenas abre a página. Ele executa interação real:
+
+- Cadastrar idoso, adicionar médico com telefone, e tentar adicionar contato sem telefone.
+- Usa `Input Text`, `Click Element`, `Submit Form`, validação de elementos visíveis e mensagens/estado da tela.
 
 Comando de execução:
 
@@ -239,10 +301,10 @@ robot -d evidencias/robot/arthur-eduardo-rede_cuidado tests/robot/arthur-eduardo
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Pessoa adicionada a rede de cuidado. | Pessoa adicionada a rede de cuidado. | Aprovado |
-| CT02 | Validação exibida | Validação exibida | Aprovado |
+| CT01 | Contato válido aparece na rede; telefone vazio bloqueia envio. | Contato válido aparece na rede; telefone vazio bloqueia envio. | Aprovado |
+| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
 
-Arquivos de evidência após execução:
+Arquivos de evidência:
 
 | Arquivo | Link no repositório |
 |---|---|

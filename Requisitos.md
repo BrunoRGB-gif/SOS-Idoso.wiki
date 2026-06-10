@@ -5,13 +5,13 @@
 - **Classificação**: Funcional
 - **Prioridade**: Alta
 - **Referência**: RdN1, RdN4, HU1, HU4
-- **Descrição**: O sistema deve permitir que qualquer usuário consulte orientações de primeiros socorros de forma rápida, pública e sem login.
+- **Descrição**: O sistema deve permitir que qualquer usuário consulte orientações de primeiros socorros sem login.
 - **Critério de aceitação (Gherkin)**:
 
 ```gherkin
-Dado que o usuário acessa a tela inicial
-Quando ele seleciona uma situação de emergência
-Então o sistema deve exibir orientações iniciais compatíveis com a situação escolhida
+Dado que o usuário está na tela inicial pública do SOS Idoso
+Quando ele digita um relato de queda e aciona a análise
+Então o sistema exibe a triagem do caso Queda e, ao final, mostra orientações de primeiros socorros perceptíveis na tela
 ```
 
 ---
@@ -25,9 +25,9 @@ Então o sistema deve exibir orientações iniciais compatíveis com a situaçã
 - **Critério de aceitação (Gherkin)**:
 
 ```gherkin
-Dado que o usuário possui credenciais válidas
-Quando ele realiza login
-Então o sistema deve abrir a área autenticada correspondente ao seu perfil
+Dado que o usuário está na tela de login da área da equipe
+Quando ele informa e-mail e senha válidos e clica em Entrar
+Então o sistema abre a área autenticada e mostra as ações disponíveis para o perfil logado
 ```
 
 ---
@@ -41,9 +41,9 @@ Então o sistema deve abrir a área autenticada correspondente ao seu perfil
 - **Critério de aceitação (Gherkin)**:
 
 ```gherkin
-Dado que o cuidador está autenticado
-Quando ele informa nome, idade e contato de emergência do idoso
-Então o sistema deve salvar o perfil do idoso
+Dado que um familiar autenticado está na tela Adicionar idoso
+Quando ele preenche nome, idade e contato de emergência e clica em Salvar
+Então o sistema mostra o idoso cadastrado na área da equipe
 ```
 
 ---
@@ -57,9 +57,9 @@ Então o sistema deve salvar o perfil do idoso
 - **Critério de aceitação (Gherkin)**:
 
 ```gherkin
-Dado que o cuidador está autenticado e selecionou um idoso
-Quando ele registra uma ocorrência com sintomas e ações realizadas
-Então o sistema deve salvar a ocorrência no histórico do idoso
+Dado que um familiar autenticado possui um idoso cadastrado e concluiu a triagem
+Quando ele marca que ainda não conseguiu ajuda e clica em Salvar ocorrência
+Então o sistema registra a ocorrência e mostra o histórico do idoso
 ```
 
 ---
@@ -73,9 +73,9 @@ Então o sistema deve salvar a ocorrência no histórico do idoso
 - **Critério de aceitação (Gherkin)**:
 
 ```gherkin
-Dado que o usuário autorizado acessa o painel
-Quando ele consulta o histórico de um idoso
-Então o sistema deve listar as ocorrências registradas para aquele idoso
+Dado que o usuário autenticado está na área da equipe
+Quando ele clica em Histórico
+Então o sistema lista as ocorrências do idoso selecionado ou informa que não há registros
 ```
 
 ---
@@ -89,9 +89,9 @@ Então o sistema deve listar as ocorrências registradas para aquele idoso
 - **Critério de aceitação (Gherkin)**:
 
 ```gherkin
-Dado que o cuidador descreve uma situação que exige acompanhamento médico
-Quando ele abre um pedido médico
-Então o sistema deve registrar o pedido e disponibilizá-lo ao painel médico
+Dado que um familiar autenticado concluiu a triagem de um idoso
+Quando ele marca que ainda não conseguiu ajuda e clica em Pedir ajuda médica
+Então o sistema cria o pedido e o disponibiliza na fila do painel médico
 ```
 
 ---
@@ -101,13 +101,13 @@ Então o sistema deve registrar o pedido e disponibilizá-lo ao painel médico
 - **Classificação**: Não funcional
 - **Prioridade**: Alta
 - **Referência**: RdN5, HU4
-- **Descrição**: A interface deve apresentar linguagem simples, botões claros e fluxo adequado para uso em situações de urgência.
+- **Descrição**: A interface deve apresentar linguagem simples, botões claros e fluxo adequado para uso em situação de urgência.
 - **Critério de aceitação (Gherkin)**:
 
 ```gherkin
-Dado que o usuário acessa o sistema em um dispositivo móvel
-Quando ele visualiza a tela inicial
-Então as ações principais devem estar visíveis e utilizáveis sem sobreposição de elementos
+Dado que o usuário está usando o sistema em navegador desktop ou mobile
+Quando ele visualiza a tela inicial e a triagem
+Então as ações principais aparecem visíveis, sem sobreposição e com texto compreensível
 ```
 
 ---
@@ -121,7 +121,9 @@ Então as ações principais devem estar visíveis e utilizáveis sem sobreposi�
 - **Critério de aceitação (Gherkin)**:
 
 ```gherkin
-Dado que um usuário não autenticado tenta acessar uma ação restrita
-Quando a requisição é enviada
-Então o sistema deve negar o acesso e informar sessão inválida ou expirada
+Dado que não existe sessão autenticada válida
+Quando uma requisição restrita é enviada para dados de idoso, ocorrência ou pedido
+Então o sistema nega o acesso com mensagem de sessão inválida ou permissão insuficiente
 ```
+
+---

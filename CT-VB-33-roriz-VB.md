@@ -1,37 +1,31 @@
-# CT-VB-33 - Análise de Valor de Borda - Histórico, status e sessão
+# CT-VB-33 - Análise de Valor de Borda - Histórico
 
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-33 |
 | Tipo | Aceite |
 | Técnica | Análise de Valor de Borda |
-| Requisito relacionado | R2 - Permitir login e logout com sessão segura. |
-| Modo de falha relacionado | Não se aplica diretamente |
-| Pré-condições | Sistema SOS Idoso disponível em localhost e dados mínimos cadastrados quando houver autenticação. |
-| Dados de entrada | Dados válidos e inválidos definidos conforme a técnica selecionada. |
-| Resultado esperado | O sistema deve aceitar entradas válidas, bloquear entradas inválidas e exibir mensagem compatível com a regra de negócio. |
+| Entrada foco | quantidade de ocorrências |
+| Regra avaliada | Tela deve tratar 0 e 1 ocorrência. |
+| Responsável | Eduardo Heler de Oliveira Roriz |
 
 ## Modelagem
 
-### Técnica aplicada
+A técnica foi aplicada nos valores imediatamente abaixo, no limite e acima do limite da entrada analisada.
 
-Análise de Valor de Borda.
-
-### Cenários derivados
-
-| Cenário | Entrada / condição | Resultado esperado |
-|---|---|---|
-| 1 | Entrada válida para Histórico, status e sessão. | Fluxo concluído com sucesso. |
-| 2 | Entrada inválida ou condição de risco relacionada a F3. | Sistema bloqueia, orienta ou registra a falha conforme o comportamento esperado. |
+| Borda | Classe | Valor usado no teste | Resultado esperado |
+|---|---|---|---|
+| VB1 | Sem ocorrência | 0 registros | mensagem Nenhuma |
+| VB2 | Uma ocorrência | 1 registro | botão Ver detalhes |
+| VB3 | Mais de uma | 2+ registros | lista registros |
 
 ## Passos do teste
 
-1. Acessar o sistema SOS Idoso.
-2. Navegar até a funcionalidade relacionada a Histórico, status e sessão.
-3. Informar os dados definidos no cenário.
-4. Executar a ação principal da tela ou endpoint.
-5. Conferir mensagem, status ou evidência apresentada.
+1. Preparar o estado inicial informado na modelagem.
+2. Informar exatamente o valor indicado na tabela.
+3. Executar a ação principal do endpoint ou da tela.
+4. Conferir status, mensagem ou elemento visível esperado.
 
 ## Evidência esperada
 
-O teste deve ser rastreado na matriz da página Monitoramento: Rastreabilidade e relacionado aos relatórios da suíte Robot ou à collection Postman correspondente.
+A evidência deve aparecer no relatório Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.

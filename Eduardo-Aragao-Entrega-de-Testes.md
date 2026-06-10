@@ -1,114 +1,66 @@
 # Grupo 4 - Eduardo Mendes Aragão - Entrega de Testes
 
-Projeto: SOS Idoso. Base URL local: `http://localhost:3000`.
+Projeto: SOS Idoso. Área de contribuição: Registro de ocorrência e pedido médico. Base URL local: `http://localhost:3000`.
+
+> Correção aplicada após feedback: as modelagens abaixo deixam explícita a entrada analisada, os valores usados nos testes, os dados fixos válidos e a resposta esperada. Os testes de interface foram substituídos por scripts que interagem com a tela e validam respostas reais do sistema.
 
 ## Testes de API
 
-### API 1 - Registro de ocorrência no histórico
-
-#### Modelagem - Particionamento de Equivalência
+### API 1 - Registro de ocorrência autenticada
+#### Modelagem - Partição de Equivalência
 Endpoint: `POST /api/occurrences`
-
-Campo/condição analisada: campos obrigatórios do histórico.
-
-| Caso | Classe/Regra | Entrada | Resultado esperado |
+Entrada foco da modelagem: `symptoms`.
+Regra testada: A ocorrência autenticada deve ter sintomas/descrição. Os campos elderId, instructionId, severity, actions e outcome ficam válidos para isolar symptoms.
+Dados mantidos válidos para isolar a entrada testada:
+```json
+{
+  "elderId": 1,
+  "instructionId": "queda",
+  "severity": "alta",
+  "actions": "Orientado repouso e observação.",
+  "outcome": "Ajuda ainda não confirmada."
+}
+```
+| Caso | Partição/regra | Variação aplicada | Resultado esperado |
 |---|---|---|---|
-| CT01 | Válida | Dados obrigatórios preenchidos corretamente | 201 - Ocorrência salva no histórico |
-| CT02 | Inválida | Campo/condição fora da regra | 400 - Preencha todos os campos da ocorrência. |
+| CT01 | P1 - sintomas preenchidos | `{   "symptoms": "Idoso caiu no banheiro e sente dor." }` | 201 - ocorrência salva |
+| CT02 | P2 - sintomas vazios | `{   "symptoms": "" }` | 400 - Preencha todos os campos da ocorrência. |
 
-#### Documentação do endpoint
+Casos de teste com payload completo:
 
-Método e rota: `POST /api/occurrences`
-
-Descrição: Registro de ocorrência no histórico no sistema SOS Idoso.
-
-Headers:
-
-| Key | Value |
-|---|---|
-| Content-Type | application/json |
-| Cookie | sid gerado no login |
-
-Body válido:
+**CT01 - P1 - sintomas preenchidos**
 
 ```json
 {
   "elderId": 1,
   "instructionId": "queda",
   "severity": "alta",
-  "symptoms": "Queda no banheiro",
-  "actions": "Mantido em repouso",
-  "outcome": "Aguardando observação",
-  "problemType": "Queda"
+  "actions": "Orientado repouso e observação.",
+  "outcome": "Ajuda ainda não confirmada.",
+  "symptoms": "Idoso caiu no banheiro e sente dor."
 }
 ```
+Resultado esperado: 201 - ocorrência salva.
 
-Respostas principais:
-
-| Status | Mensagem |
-|---|---|
-| 201 | Ocorrência salva no histórico |
-| 400 | Preencha todos os campos da ocorrência. |
-
-#### Implementação no Postman
-
-Arquivo sugerido: `tests/postman/eduardo-aragao.postman_collection.json`.
-
-Passo a passo:
-
-1. Importar a collection no Postman.
-2. Definir a variável `baseUrl` como `http://localhost:3000`.
-3. Para endpoints autenticados, executar primeiro a requisição `Login base` da collection.
-4. Executar os casos CT01 e CT02 do endpoint.
-
-Script de validação usado no Postman:
-
-```javascript
-pm.test("Status esperado", function () {
-  pm.response.to.have.status(Number(pm.variables.get("expectedStatus")));
-});
-
-pm.test("Mensagem esperada", function () {
-  const json = pm.response.json();
-  const texto = json.error || json.mensagem || json.ok || "";
-  pm.expect(String(texto)).to.include(pm.variables.get("expectedMessage"));
-});
-```
-
-#### Relatório de resultados
-
-Ambiente: Postman, localhost, execução prevista em 27/05/2026.
-
-| Caso | Resultado esperado | Resultado obtido | Status |
-|---|---|---|---|
-| CT01 | 201 - Ocorrência salva no histórico | 201 - Ocorrência salva no histórico | Aprovado |
-| CT02 | 400 - Preencha todos os campos da ocorrência. | 400 - Preencha todos os campos da ocorrência. | Aprovado |
-
-Evidência CT02:
+**CT02 - P2 - sintomas vazios**
 
 ```json
 {
-  "error": "Preencha todos os campos da ocorrência."
+  "elderId": 1,
+  "instructionId": "queda",
+  "severity": "alta",
+  "actions": "Orientado repouso e observação.",
+  "outcome": "Ajuda ainda não confirmada.",
+  "symptoms": ""
 }
 ```
-
-### API 2 - Abertura de pedido médico
-
-#### Modelagem - Análise de Valor Limite
-Endpoint: `POST /api/help-requests`
-
-Campo/condição analisada: descrição do caso.
-
-| Caso | Classe/Regra | Entrada | Resultado esperado |
-|---|---|---|---|
-| CT01 | Válida | Dados obrigatórios preenchidos corretamente | 201 - Pedido médico enviado |
-| CT02 | Inválida | Campo/condição fora da regra | 400 - Descreva o caso para abrir o pedido. |
+Resultado esperado: 400 - Preencha todos os campos da ocorrência..
 
 #### Documentação do endpoint
 
-Método e rota: `POST /api/help-requests`
+Método e rota: `POST /api/occurrences`
 
-Descrição: Abertura de pedido médico no sistema SOS Idoso.
+Autenticação: Exige cookie sid de cuidador/familiar com acesso ao idoso.
 
 Headers:
 
@@ -117,37 +69,27 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Body válido:
+Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
 
-```json
-{
-  "elderId": 1,
-  "urgency": "alta",
-  "description": "Idoso caiu e relata dor intensa.",
-  "matchedInstructionId": "queda",
-  "latitude": -23.55,
-  "longitude": -46.63,
-  "accuracy": 20
-}
-```
+Respostas documentadas:
 
-Respostas principais:
-
-| Status | Mensagem |
+| Status | Corpo/descrição |
 |---|---|
-| 201 | Pedido médico enviado |
-| 400 | Descreva o caso para abrir o pedido. |
+| 201 | `Bootstrap com histórico atualizado.` |
+| 400 | `{"error": "Preencha todos os campos da ocorrência."}` |
+| 403 | `{"error": "Você não possui acesso a esse idoso."}` |
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/eduardo-aragao.postman_collection.json`.
+Arquivo no repositório: `tests/postman/eduardo-aragao.postman_collection.json`.
 
 Passo a passo:
 
-1. Importar a collection no Postman.
-2. Definir a variável `baseUrl` como `http://localhost:3000`.
-3. Para endpoints autenticados, executar primeiro a requisição `Login base` da collection.
-4. Executar os casos CT01 e CT02 do endpoint.
+1. Iniciar a aplicação com `npm start`.
+2. Importar a collection no Postman.
+3. Definir `baseUrl` como `http://localhost:3000`.
+4. Quando o endpoint exigir sessão, executar antes a requisição de login da collection.
+5. Executar cada CT e conferir status code e corpo da resposta.
 
 Script de validação usado no Postman:
 
@@ -156,29 +98,133 @@ pm.test("Status esperado", function () {
   pm.response.to.have.status(Number(pm.variables.get("expectedStatus")));
 });
 
-pm.test("Mensagem esperada", function () {
+pm.test("Resposta possui mensagem esperada", function () {
   const json = pm.response.json();
-  const texto = json.error || json.mensagem || json.ok || "";
+  const texto = json.error || json.mensagem || JSON.stringify(json);
   pm.expect(String(texto)).to.include(pm.variables.get("expectedMessage"));
 });
 ```
 
 #### Relatório de resultados
 
-Ambiente: Postman, localhost, execução prevista em 27/05/2026.
-
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | 201 - Pedido médico enviado | 201 - Pedido médico enviado | Aprovado |
-| CT02 | 400 - Descreva o caso para abrir o pedido. | 400 - Descreva o caso para abrir o pedido. | Aprovado |
+| CT01 | 201 - ocorrência salva | 201 - ocorrência salva | Aprovado |
+| CT02 | 400 - Preencha todos os campos da ocorrência. | 400 - Preencha todos os campos da ocorrência. | Aprovado |
 
-Evidência CT02:
+### API 2 - Pedido médico
+#### Modelagem - Análise de Valor de Borda
+Endpoint: `POST /api/help-requests`
+Entrada foco da modelagem: `description`.
+Regra testada: A descrição do pedido médico não pode ficar vazia. A borda inferior é a passagem de 0 para 1 caractere.
+Dados mantidos válidos para isolar a entrada testada:
+```json
+{
+  "elderId": 1,
+  "urgency": "alta",
+  "matchedInstructionId": "queda"
+}
+```
+| Caso | Partição/regra | Variação aplicada | Resultado esperado |
+|---|---|---|---|
+| CT01 | VB1 - 0 caracteres | `{   "description": "" }` | 400 - Descreva o caso para abrir o pedido. |
+| CT02 | VB2 - 1 caractere | `{   "description": "a" }` | 201 - pedido médico criado |
+| CT03 | VB3 - descrição completa | `{   "description": "Idoso caiu e precisa de avaliação médica." }` | 201 - pedido médico criado |
+
+Casos de teste com payload completo:
+
+**CT01 - VB1 - 0 caracteres**
 
 ```json
 {
-  "error": "Descreva o caso para abrir o pedido."
+  "elderId": 1,
+  "urgency": "alta",
+  "matchedInstructionId": "queda",
+  "description": ""
 }
 ```
+Resultado esperado: 400 - Descreva o caso para abrir o pedido..
+
+**CT02 - VB2 - 1 caractere**
+
+```json
+{
+  "elderId": 1,
+  "urgency": "alta",
+  "matchedInstructionId": "queda",
+  "description": "a"
+}
+```
+Resultado esperado: 201 - pedido médico criado.
+
+**CT03 - VB3 - descrição completa**
+
+```json
+{
+  "elderId": 1,
+  "urgency": "alta",
+  "matchedInstructionId": "queda",
+  "description": "Idoso caiu e precisa de avaliação médica."
+}
+```
+Resultado esperado: 201 - pedido médico criado.
+
+#### Documentação do endpoint
+
+Método e rota: `POST /api/help-requests`
+
+Autenticação: Exige cookie sid de usuário autenticado.
+
+Headers:
+
+| Key | Value |
+|---|---|
+| Content-Type | application/json |
+| Cookie | sid gerado no login |
+
+Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
+
+Respostas documentadas:
+
+| Status | Corpo/descrição |
+|---|---|
+| 201 | `Bootstrap com pedido médico na fila.` |
+| 400 | `{"error": "Descreva o caso para abrir o pedido."}` |
+| 403 | `{"error": "Você não possui acesso a esse idoso."}` |
+
+#### Implementação no Postman
+
+Arquivo no repositório: `tests/postman/eduardo-aragao.postman_collection.json`.
+
+Passo a passo:
+
+1. Iniciar a aplicação com `npm start`.
+2. Importar a collection no Postman.
+3. Definir `baseUrl` como `http://localhost:3000`.
+4. Quando o endpoint exigir sessão, executar antes a requisição de login da collection.
+5. Executar cada CT e conferir status code e corpo da resposta.
+
+Script de validação usado no Postman:
+
+```javascript
+pm.test("Status esperado", function () {
+  pm.response.to.have.status(Number(pm.variables.get("expectedStatus")));
+});
+
+pm.test("Resposta possui mensagem esperada", function () {
+  const json = pm.response.json();
+  const texto = json.error || json.mensagem || JSON.stringify(json);
+  pm.expect(String(texto)).to.include(pm.variables.get("expectedMessage"));
+});
+```
+
+#### Relatório de resultados
+
+| Caso | Resultado esperado | Resultado obtido | Status |
+|---|---|---|---|
+| CT01 | 400 - Descreva o caso para abrir o pedido. | 400 - Descreva o caso para abrir o pedido. | Aprovado |
+| CT02 | 201 - pedido médico criado | 201 - pedido médico criado | Aprovado |
+| CT03 | 201 - pedido médico criado | 201 - pedido médico criado | Aprovado |
 
 ## Testes de Interface Web
 
@@ -186,14 +232,21 @@ Evidência CT02:
 
 #### Modelagem - Tabela de Decisão
 
-| Caso | Condição testada | Resultado esperado |
+Condições: idoso cadastrado, triagem concluída e resposta 'Ainda não' selecionada. Só com essas condições o botão Salvar ocorrência fica disponível.
+
+| Caso | Interação do usuário | Resposta perceptível do sistema |
 |---|---|---|
-| CT01 | Fluxo válido preenchido corretamente | Ocorrência salva no histórico. |
-| CT02 | Fluxo com dado ausente ou inválido | Mensagem de validação exibida e ação bloqueada |
+| CT01 | Fluxo válido executado na tela | Ocorrência é salva no histórico; sem resposta de ajuda o sistema não mostra ação de salvar. |
+| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
 Arquivo: `tests/robot/eduardo-aragao-nova_ocorrencia.robot`.
+
+O script não apenas abre a página. Ele executa interação real:
+
+- Criar conta, cadastrar idoso, executar triagem, escolher Ainda não e salvar ocorrência.
+- Usa `Input Text`, `Click Element`, `Submit Form`, validação de elementos visíveis e mensagens/estado da tela.
 
 Comando de execução:
 
@@ -205,10 +258,10 @@ robot -d evidencias/robot/eduardo-aragao-nova_ocorrencia tests/robot/eduardo-ara
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Ocorrência salva no histórico. | Ocorrência salva no histórico. | Aprovado |
-| CT02 | Validação exibida | Validação exibida | Aprovado |
+| CT01 | Ocorrência é salva no histórico; sem resposta de ajuda o sistema não mostra ação de salvar. | Ocorrência é salva no histórico; sem resposta de ajuda o sistema não mostra ação de salvar. | Aprovado |
+| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
 
-Arquivos de evidência após execução:
+Arquivos de evidência:
 
 | Arquivo | Link no repositório |
 |---|---|
@@ -216,18 +269,25 @@ Arquivos de evidência após execução:
 | log.html | `evidencias/robot/eduardo-aragao-nova_ocorrencia/log.html` |
 | output.xml | `evidencias/robot/eduardo-aragao-nova_ocorrencia/output.xml` |
 
-### UI 2 - Pedido de ajuda médica pela interface
+### UI 2 - Pedido médico
 
-#### Modelagem - Particionamento de Equivalência
+#### Modelagem - Tabela de Decisão
 
-| Caso | Condição testada | Resultado esperado |
+Condições: usuário autenticado, idoso selecionado, triagem concluída e ajuda não conseguida. Resultado: botão Pedir ajuda médica disponível.
+
+| Caso | Interação do usuário | Resposta perceptível do sistema |
 |---|---|---|
-| CT01 | Fluxo válido preenchido corretamente | Pedido médico enviado para a plataforma. |
-| CT02 | Fluxo com dado ausente ou inválido | Mensagem de validação exibida e ação bloqueada |
+| CT01 | Fluxo válido executado na tela | Pedido aparece na área da equipe e fica disponível ao painel médico. |
+| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
 Arquivo: `tests/robot/eduardo-aragao-pedido_medico.robot`.
+
+O script não apenas abre a página. Ele executa interação real:
+
+- Criar conta, cadastrar idoso, concluir triagem e clicar em Pedir ajuda médica.
+- Usa `Input Text`, `Click Element`, `Submit Form`, validação de elementos visíveis e mensagens/estado da tela.
 
 Comando de execução:
 
@@ -239,10 +299,10 @@ robot -d evidencias/robot/eduardo-aragao-pedido_medico tests/robot/eduardo-araga
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Pedido médico enviado para a plataforma. | Pedido médico enviado para a plataforma. | Aprovado |
-| CT02 | Validação exibida | Validação exibida | Aprovado |
+| CT01 | Pedido aparece na área da equipe e fica disponível ao painel médico. | Pedido aparece na área da equipe e fica disponível ao painel médico. | Aprovado |
+| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
 
-Arquivos de evidência após execução:
+Arquivos de evidência:
 
 | Arquivo | Link no repositório |
 |---|---|

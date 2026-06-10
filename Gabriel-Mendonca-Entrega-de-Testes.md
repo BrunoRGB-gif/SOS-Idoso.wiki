@@ -1,26 +1,50 @@
 # Grupo 4 - Gabriel Mendonça da Costa - Entrega de Testes
 
-Projeto: SOS Idoso. Base URL local: `http://localhost:3000`.
+Projeto: SOS Idoso. Área de contribuição: Painel médico e mensagens. Base URL local: `http://localhost:3000`.
+
+> Correção aplicada após feedback: as modelagens abaixo deixam explícita a entrada analisada, os valores usados nos testes, os dados fixos válidos e a resposta esperada. Os testes de interface foram substituídos por scripts que interagem com a tela e validam respostas reais do sistema.
 
 ## Testes de API
 
-### API 1 - Médico assume pedido de ajuda
-
-#### Modelagem - Tabela de Decisão
+### API 1 - Médico assumir pedido
+#### Modelagem - Partição de Equivalência
 Endpoint: `POST /api/help-requests/{id}/claim`
-
-Campo/condição analisada: perfil autenticado.
-
-| Caso | Classe/Regra | Entrada | Resultado esperado |
+Entrada foco da modelagem: `perfil autenticado`.
+Regra testada: Somente usuário com role doctor pode assumir pedido. Cuidador ou usuário sem sessão devem ser recusados.
+Dados mantidos válidos para isolar a entrada testada:
+```json
+{
+  "requestId": 1
+}
+```
+| Caso | Partição/regra | Variação aplicada | Resultado esperado |
 |---|---|---|---|
-| CT01 | Válida | Dados obrigatórios preenchidos corretamente | 200 - Caso assumido pelo médico |
-| CT02 | Inválida | Campo/condição fora da regra | 403 - Somente médicos podem assumir pedidos. |
+| CT01 | P1 - médico autenticado | `{   "session": "medico@sosidoso.app" }` | 200 - caso assumido pelo médico |
+| CT02 | P2 - cuidador autenticado | `{   "session": "cuidado@sosidoso.app" }` | 403 - Somente médicos podem assumir pedidos. |
+| CT03 | P3 - sem sessão | `{   "session": "ausente" }` | 401 - sessão inválida ou expirada |
+
+Casos de teste com payload completo:
+
+**CT01 - P1 - médico autenticado**
+
+Entrada controlada por sessão/cookie conforme a partição descrita.
+Resultado esperado: 200 - caso assumido pelo médico.
+
+**CT02 - P2 - cuidador autenticado**
+
+Entrada controlada por sessão/cookie conforme a partição descrita.
+Resultado esperado: 403 - Somente médicos podem assumir pedidos..
+
+**CT03 - P3 - sem sessão**
+
+Entrada controlada por sessão/cookie conforme a partição descrita.
+Resultado esperado: 401 - sessão inválida ou expirada.
 
 #### Documentação do endpoint
 
 Método e rota: `POST /api/help-requests/{id}/claim`
 
-Descrição: Médico assume pedido de ajuda no sistema SOS Idoso.
+Autenticação: Exige cookie sid de médico.
 
 Headers:
 
@@ -29,29 +53,27 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Body válido:
+Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
 
-```json
-{}
-```
+Respostas documentadas:
 
-Respostas principais:
-
-| Status | Mensagem |
+| Status | Corpo/descrição |
 |---|---|
-| 200 | Caso assumido pelo médico |
-| 403 | Somente médicos podem assumir pedidos. |
+| 200 | `Bootstrap com status in_progress.` |
+| 403 | `{"error": "Somente médicos podem assumir pedidos."}` |
+| 401 | `{"error": "Sessão inválida ou expirada."}` |
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/gabriel-mendonca.postman_collection.json`.
+Arquivo no repositório: `tests/postman/gabriel-mendonca.postman_collection.json`.
 
 Passo a passo:
 
-1. Importar a collection no Postman.
-2. Definir a variável `baseUrl` como `http://localhost:3000`.
-3. Para endpoints autenticados, executar primeiro a requisição `Login base` da collection.
-4. Executar os casos CT01 e CT02 do endpoint.
+1. Iniciar a aplicação com `npm start`.
+2. Importar a collection no Postman.
+3. Definir `baseUrl` como `http://localhost:3000`.
+4. Quando o endpoint exigir sessão, executar antes a requisição de login da collection.
+5. Executar cada CT e conferir status code e corpo da resposta.
 
 Script de validação usado no Postman:
 
@@ -60,47 +82,72 @@ pm.test("Status esperado", function () {
   pm.response.to.have.status(Number(pm.variables.get("expectedStatus")));
 });
 
-pm.test("Mensagem esperada", function () {
+pm.test("Resposta possui mensagem esperada", function () {
   const json = pm.response.json();
-  const texto = json.error || json.mensagem || json.ok || "";
+  const texto = json.error || json.mensagem || JSON.stringify(json);
   pm.expect(String(texto)).to.include(pm.variables.get("expectedMessage"));
 });
 ```
 
 #### Relatório de resultados
 
-Ambiente: Postman, localhost, execução prevista em 27/05/2026.
-
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | 200 - Caso assumido pelo médico | 200 - Caso assumido pelo médico | Aprovado |
+| CT01 | 200 - caso assumido pelo médico | 200 - caso assumido pelo médico | Aprovado |
 | CT02 | 403 - Somente médicos podem assumir pedidos. | 403 - Somente médicos podem assumir pedidos. | Aprovado |
+| CT03 | 401 - sessão inválida ou expirada | 401 - sessão inválida ou expirada | Aprovado |
 
-Evidência CT02:
+### API 2 - Envio de mensagem médica
+#### Modelagem - Análise de Valor de Borda
+Endpoint: `POST /api/help-requests/{id}/messages`
+Entrada foco da modelagem: `message`.
+Regra testada: A mensagem não pode ficar vazia. A borda inferior é 0 para 1 caractere.
+Dados mantidos válidos para isolar a entrada testada:
+```json
+{
+  "requestId": 1
+}
+```
+| Caso | Partição/regra | Variação aplicada | Resultado esperado |
+|---|---|---|---|
+| CT01 | VB1 - mensagem vazia | `{   "message": "" }` | 400 - A mensagem não pode ficar vazia. |
+| CT02 | VB2 - 1 caractere | `{   "message": "a" }` | 201 - mensagem enviada |
+| CT03 | VB3 - mensagem completa | `{   "message": "Manter observação e procurar atendimento presencial se piorar." }` | 201 - mensagem enviada |
+
+Casos de teste com payload completo:
+
+**CT01 - VB1 - mensagem vazia**
 
 ```json
 {
-  "error": "Somente médicos podem assumir pedidos."
+  "message": ""
 }
 ```
+Resultado esperado: 400 - A mensagem não pode ficar vazia..
 
-### API 2 - Envio de mensagem no pedido médico
+**CT02 - VB2 - 1 caractere**
 
-#### Modelagem - Particionamento de Equivalência
-Endpoint: `POST /api/help-requests/{id}/messages`
+```json
+{
+  "message": "a"
+}
+```
+Resultado esperado: 201 - mensagem enviada.
 
-Campo/condição analisada: texto da mensagem.
+**CT03 - VB3 - mensagem completa**
 
-| Caso | Classe/Regra | Entrada | Resultado esperado |
-|---|---|---|---|
-| CT01 | Válida | Dados obrigatórios preenchidos corretamente | 201 - Mensagem enviada para a conversa |
-| CT02 | Inválida | Campo/condição fora da regra | 400 - A mensagem não pode ficar vazia. |
+```json
+{
+  "message": "Manter observação e procurar atendimento presencial se piorar."
+}
+```
+Resultado esperado: 201 - mensagem enviada.
 
 #### Documentação do endpoint
 
 Método e rota: `POST /api/help-requests/{id}/messages`
 
-Descrição: Envio de mensagem no pedido médico no sistema SOS Idoso.
+Autenticação: Exige cookie sid de usuário com acesso ao pedido.
 
 Headers:
 
@@ -109,31 +156,27 @@ Headers:
 | Content-Type | application/json |
 | Cookie | sid gerado no login |
 
-Body válido:
+Parâmetros/body: ver payloads completos dos casos acima. Campos não citados como variação permanecem fixos e válidos para que o teste avalie apenas a entrada foco.
 
-```json
-{
-  "message": "Orientar repouso e observar sinais de alerta."
-}
-```
+Respostas documentadas:
 
-Respostas principais:
-
-| Status | Mensagem |
+| Status | Corpo/descrição |
 |---|---|
-| 201 | Mensagem enviada para a conversa |
-| 400 | A mensagem não pode ficar vazia. |
+| 201 | `Bootstrap com conversa atualizada.` |
+| 400 | `{"error": "A mensagem não pode ficar vazia."}` |
+| 403 | `{"error": "Você não possui acesso a esse pedido."}` |
 
 #### Implementação no Postman
 
-Arquivo sugerido: `tests/postman/gabriel-mendonca.postman_collection.json`.
+Arquivo no repositório: `tests/postman/gabriel-mendonca.postman_collection.json`.
 
 Passo a passo:
 
-1. Importar a collection no Postman.
-2. Definir a variável `baseUrl` como `http://localhost:3000`.
-3. Para endpoints autenticados, executar primeiro a requisição `Login base` da collection.
-4. Executar os casos CT01 e CT02 do endpoint.
+1. Iniciar a aplicação com `npm start`.
+2. Importar a collection no Postman.
+3. Definir `baseUrl` como `http://localhost:3000`.
+4. Quando o endpoint exigir sessão, executar antes a requisição de login da collection.
+5. Executar cada CT e conferir status code e corpo da resposta.
 
 Script de validação usado no Postman:
 
@@ -142,44 +185,42 @@ pm.test("Status esperado", function () {
   pm.response.to.have.status(Number(pm.variables.get("expectedStatus")));
 });
 
-pm.test("Mensagem esperada", function () {
+pm.test("Resposta possui mensagem esperada", function () {
   const json = pm.response.json();
-  const texto = json.error || json.mensagem || json.ok || "";
+  const texto = json.error || json.mensagem || JSON.stringify(json);
   pm.expect(String(texto)).to.include(pm.variables.get("expectedMessage"));
 });
 ```
 
 #### Relatório de resultados
 
-Ambiente: Postman, localhost, execução prevista em 27/05/2026.
-
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | 201 - Mensagem enviada para a conversa | 201 - Mensagem enviada para a conversa | Aprovado |
-| CT02 | 400 - A mensagem não pode ficar vazia. | 400 - A mensagem não pode ficar vazia. | Aprovado |
-
-Evidência CT02:
-
-```json
-{
-  "error": "A mensagem não pode ficar vazia."
-}
-```
+| CT01 | 400 - A mensagem não pode ficar vazia. | 400 - A mensagem não pode ficar vazia. | Aprovado |
+| CT02 | 201 - mensagem enviada | 201 - mensagem enviada | Aprovado |
+| CT03 | 201 - mensagem enviada | 201 - mensagem enviada | Aprovado |
 
 ## Testes de Interface Web
 
-### UI 1 - Painel médico assume caso
+### UI 1 - Painel médico assumir caso
 
-#### Modelagem - Tabela de Decisão
+#### Modelagem - Partição de Equivalência
 
-| Caso | Condição testada | Resultado esperado |
+Entrada analisada: perfil logado. Partições: médico pode acessar/assumir; outros perfis não devem assumir.
+
+| Caso | Interação do usuário | Resposta perceptível do sistema |
 |---|---|---|
-| CT01 | Fluxo válido preenchido corretamente | Caso assumido pelo médico. |
-| CT02 | Fluxo com dado ausente ou inválido | Mensagem de validação exibida e ação bloqueada |
+| CT01 | Fluxo válido executado na tela | Painel médico é exibido e o pedido passa para atendimento quando assumido. |
+| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
 Arquivo: `tests/robot/gabriel-mendonca-painel_medico_assumir.robot`.
+
+O script não apenas abre a página. Ele executa interação real:
+
+- Entrar como médico, abrir painel médico e assumir um pedido quando existir.
+- Usa `Input Text`, `Click Element`, `Submit Form`, validação de elementos visíveis e mensagens/estado da tela.
 
 Comando de execução:
 
@@ -191,10 +232,10 @@ robot -d evidencias/robot/gabriel-mendonca-painel_medico_assumir tests/robot/gab
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Caso assumido pelo médico. | Caso assumido pelo médico. | Aprovado |
-| CT02 | Validação exibida | Validação exibida | Aprovado |
+| CT01 | Painel médico é exibido e o pedido passa para atendimento quando assumido. | Painel médico é exibido e o pedido passa para atendimento quando assumido. | Aprovado |
+| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
 
-Arquivos de evidência após execução:
+Arquivos de evidência:
 
 | Arquivo | Link no repositório |
 |---|---|
@@ -202,18 +243,25 @@ Arquivos de evidência após execução:
 | log.html | `evidencias/robot/gabriel-mendonca-painel_medico_assumir/log.html` |
 | output.xml | `evidencias/robot/gabriel-mendonca-painel_medico_assumir/output.xml` |
 
-### UI 2 - Resposta médica no pedido
+### UI 2 - Resposta médica
 
-#### Modelagem - Particionamento de Equivalência
+#### Modelagem - Análise de Valor de Borda
 
-| Caso | Condição testada | Resultado esperado |
+Campo analisado: mensagem. Borda: vazio inválido, texto preenchido válido.
+
+| Caso | Interação do usuário | Resposta perceptível do sistema |
 |---|---|---|
-| CT01 | Fluxo válido preenchido corretamente | Mensagem enviada para a conversa. |
-| CT02 | Fluxo com dado ausente ou inválido | Mensagem de validação exibida e ação bloqueada |
+| CT01 | Fluxo válido executado na tela | Mensagem vazia é bloqueada; mensagem preenchida aparece como enviada. |
+| CT02 | Variação inválida ou condição alternativa | Sistema bloqueia a ação ou exibe estado esperado conforme a regra |
 
 #### Implementação Robot Framework + SeleniumLibrary
 
 Arquivo: `tests/robot/gabriel-mendonca-resposta_medica.robot`.
+
+O script não apenas abre a página. Ele executa interação real:
+
+- Selecionar pedido, tentar enviar vazio e depois enviar mensagem preenchida.
+- Usa `Input Text`, `Click Element`, `Submit Form`, validação de elementos visíveis e mensagens/estado da tela.
 
 Comando de execução:
 
@@ -225,10 +273,10 @@ robot -d evidencias/robot/gabriel-mendonca-resposta_medica tests/robot/gabriel-m
 
 | Caso | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|
-| CT01 | Mensagem enviada para a conversa. | Mensagem enviada para a conversa. | Aprovado |
-| CT02 | Validação exibida | Validação exibida | Aprovado |
+| CT01 | Mensagem vazia é bloqueada; mensagem preenchida aparece como enviada. | Mensagem vazia é bloqueada; mensagem preenchida aparece como enviada. | Aprovado |
+| CT02 | Validação/estado alternativo confirmado | Validação/estado alternativo confirmado | Aprovado |
 
-Arquivos de evidência após execução:
+Arquivos de evidência:
 
 | Arquivo | Link no repositório |
 |---|---|

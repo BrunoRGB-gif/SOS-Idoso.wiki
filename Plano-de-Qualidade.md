@@ -1,84 +1,56 @@
 # Plano de Qualidade
 
-Este plano foi elaborado com base no modelo de qualidade da ISO/IEC 25010, selecionando atributos relevantes para o sistema SOS Idoso.
+Este plano usa a ISO/IEC 25010 como referência e define metas mensuráveis para os atributos mais relevantes do SOS Idoso.
 
-## Índice Pretendido de Qualidade
+## Índice pretendido para os atributos de qualidade
 
-| Atributo | Meta |
+| Atributo ISO/IEC 25010 | Subcaracterística usada | Índice pretendido |
+|---|---|---|
+| Adequação funcional | Completude e correção funcional | 100% dos fluxos críticos cobertos por teste de API ou interface. |
+| Usabilidade | Operabilidade e proteção contra erro do usuário | 90% das tarefas testadas devem ser concluídas sem ajuda externa. |
+| Confiabilidade | Maturidade e recuperabilidade | 0 perda de registro nos testes de cadastro, ocorrência, pedido e mensagem. |
+| Segurança | Confidencialidade e autenticidade | 100% das ações restritas devem exigir sessão e perfil autorizado. |
+| Eficiência de desempenho | Comportamento temporal | 95% das ações testadas devem responder em até 2 segundos no ambiente local. |
+| Manutenibilidade | Analisabilidade e testabilidade | 100% dos fluxos avaliados devem ter script de teste ou documentação de validação associada. |
+
+## Justificativa dos atributos
+
+| Atributo | Justificativa no projeto |
 |---|---|
-| Adequação funcional | 100% dos fluxos principais testados |
-| Confiabilidade | Ausência de perda de registros nos testes executados |
-| Usabilidade | Fluxos principais concluídos com poucos passos e mensagens claras |
-| Eficiência de desempenho | Resposta das ações principais em até 2 segundos em ambiente local |
-| Segurança | Acesso autenticado exigido para dados de idosos e ocorrências |
-| Manutenibilidade | Código organizado em módulos e funções de responsabilidade clara |
-| Portabilidade | Funcionamento em navegador desktop e layout responsivo |
+| Adequação funcional | O sistema precisa entregar triagem, cadastro de idoso, histórico e pedido médico conforme as regras. |
+| Usabilidade | O usuário pode estar em situação de urgência e precisa entender rapidamente o que fazer. |
+| Confiabilidade | Ocorrências e pedidos médicos não podem sumir ou ficar incompletos. |
+| Segurança | Dados de idosos e pedidos médicos são sensíveis e exigem controle de acesso. |
+| Eficiência de desempenho | Orientações de emergência precisam aparecer sem demora perceptível. |
+| Manutenibilidade | As regras de triagem e os testes devem ser fáceis de revisar quando o produto evoluir. |
 
-## Atributos Relevantes e Justificativa
+## Metas, métricas e metodologia de validação
 
-| Atributo ISO/IEC 25010 | Justificativa |
+| Atributo | Meta mensurável | Métrica | Como validar | Critério de aprovação |
+|---|---|---|---|---|
+| Adequação funcional | 24/24 testes de interface aprovados e endpoints principais com respostas esperadas | Taxa de aprovação de testes | Executar Robot Framework e collections Postman | 100% dos testes planejados aprovados |
+| Usabilidade | Tarefas críticas com até 5 interações principais | Número de cliques/envios até concluir fluxo | Observar scripts Robot e fluxo manual | Usuário consegue iniciar triagem, cadastrar idoso ou pedir ajuda sem caminho confuso |
+| Confiabilidade | Nenhum registro válido perdido após cadastro/salvamento | Registro aparece no bootstrap, histórico ou painel após ação | Comparar resposta da API e tela após operação | Registro criado aparece na tela ou resposta |
+| Segurança | Ações restritas retornam 401/403 quando não autorizadas | Percentual de bloqueios corretos | Testar endpoints sem sessão, com cuidador e com médico | 100% dos bloqueios esperados funcionando |
+| Eficiência de desempenho | Resposta local até 2 segundos em 95% das ações testadas | Tempo de resposta observado no Postman/navegador | Medir tempo de requisição e carregamento local | Ação principal não ultrapassa 2 segundos na execução local |
+| Manutenibilidade | Cada fluxo testado possui arquivo Robot/Postman e página de documentação | Rastreabilidade entre requisito, falha e teste | Conferir Wiki, scripts e matriz de rastreabilidade | Todo fluxo crítico possui referência de teste |
+
+## Ferramentas e procedimentos
+
+| Ferramenta/procedimento | Uso |
 |---|---|
-| Adequação funcional | O sistema precisa entregar corretamente triagem, cadastro, histórico e pedidos médicos. |
-| Confiabilidade | Registros de ocorrência e pedidos médicos não podem desaparecer ou ficar inconsistentes. |
-| Usabilidade | Usuários em situação de emergência precisam entender rapidamente o que fazer. |
-| Eficiência de desempenho | A orientação precisa aparecer rapidamente, principalmente em contexto de risco. |
-| Segurança | Dados de idosos, históricos e pedidos médicos exigem controle de acesso. |
-| Manutenibilidade | As regras de triagem e os fluxos podem precisar de atualização durante a evolução do produto. |
-| Portabilidade | O sistema deve funcionar em desktop e dispositivos móveis. |
+| Postman | Executar endpoints, status code, payload e mensagens de erro. |
+| Robot Framework + SeleniumLibrary | Automatizar interação real com a interface. |
+| GitHub Wiki | Registrar requisitos, FMEA, rastreabilidade, modelagem e relatórios. |
+| GitHub Repository | Versionar código, scripts, collections e evidências. |
+| Navegador Chrome | Conferir comportamento visual e fluxo de usuário. |
 
-## Metas Quantitativas ou Critérios Mensuráveis
-
-| Atributo | Critério mensurável |
-|---|---|
-| Adequação funcional | 100% dos endpoints e fluxos testados devem retornar resultado esperado nos testes definidos. |
-| Confiabilidade | 0 falhas de persistência nos testes de cadastro, ocorrência e pedido médico. |
-| Usabilidade | Mensagens de erro/sucesso devem aparecer em todos os fluxos com validação. |
-| Eficiência de desempenho | Requisições principais devem responder em até 2 segundos em ambiente local. |
-| Segurança | 100% das ações restritas devem exigir sessão autenticada e perfil autorizado. |
-| Manutenibilidade | Alterações de validação devem ocorrer em arquivos/funções localizáveis sem duplicação excessiva. |
-| Portabilidade | Interface deve permanecer utilizável em largura desktop e mobile. |
-
-## Metodologia para Validação do Índice Obtido
-
-O índice será validado por meio de testes de API, testes automatizados de interface com Robot Framework, revisão das páginas da Wiki e conferência dos relatórios de execução.
-
-| Atributo | Forma de validação |
-|---|---|
-| Adequação funcional | Collections Postman e scripts Robot. |
-| Confiabilidade | Relatórios de execução e respostas obtidas nos endpoints. |
-| Usabilidade | Testes de interface e verificação de mensagens na tela. |
-| Eficiência de desempenho | Observação do tempo de resposta em execução local. |
-| Segurança | Testes de acesso autenticado, logout e perfis autorizados. |
-| Manutenibilidade | Revisão da organização dos arquivos e contribuições do grupo. |
-| Portabilidade | Execução no navegador e verificação visual em telas diferentes. |
-
-## Métricas Utilizadas
-
-| Métrica | Como medir |
-|---|---|
-| Taxa de testes aprovados | Total de testes aprovados dividido pelo total executado. |
-| Quantidade de falhas controladas | Modos de falha FMEA cobertos por testes de controle. |
-| Tempo de resposta | Observação ou ferramenta de rede do navegador/Postman. |
-| Cobertura de requisitos | Matriz de rastreabilidade entre testes e requisitos. |
-| Cobertura de falhas | Matriz de rastreabilidade entre testes e modos de falha. |
-| Clareza de mensagens | Verificação das mensagens exibidas ao usuário nos testes. |
-
-## Ferramentas ou Procedimentos de Medição
-
-| Ferramenta / procedimento | Uso |
-|---|---|
-| Postman | Execução e validação dos testes de API. |
-| Robot Framework + SeleniumLibrary | Execução dos testes automatizados de interface. |
-| GitHub Wiki | Registro da documentação, modelagens, FMEA e rastreabilidade. |
-| GitHub Repository | Versionamento do código, scripts e evidências. |
-| Navegador Chrome | Execução visual dos fluxos testados. |
-
-## Métodos Recomendáveis Não Viáveis na Disciplina
+## Métodos recomendáveis não viáveis na disciplina
 
 | Método | Como seria aplicado em cenário real |
 |---|---|
-| Teste de carga com muitos usuários simultâneos | Ferramentas como JMeter ou k6 simulariam grande volume de acessos à triagem e aos pedidos médicos. |
-| Auditoria externa de segurança | Especialistas avaliariam autenticação, sessão, exposição de dados e permissões. |
-| Teste formal com usuários idosos | Um grupo representativo executaria tarefas reais enquanto seriam medidos tempo, erros e satisfação. |
-| Monitoramento contínuo em produção | Ferramentas como Datadog, New Relic ou Grafana acompanhariam disponibilidade, tempo de resposta e erros. |
-| Validação clínica profissional | Profissionais de saúde revisariam periodicamente as orientações de primeiros socorros. |
+| Teste de carga | Usar k6/JMeter para simular muitos usuários consultando triagem e abrindo pedidos. |
+| Auditoria de segurança | Revisar autenticação, cookies, controle de acesso e exposição de dados sensíveis. |
+| Teste formal com usuários idosos/familiares | Medir tempo, erros e compreensão das orientações em tarefas reais. |
+| Monitoramento em produção | Usar logs, métricas e alertas para acompanhar erros, disponibilidade e tempo de resposta. |
+| Validação clínica | Profissionais de saúde revisariam as orientações de primeiros socorros antes de uso real. |

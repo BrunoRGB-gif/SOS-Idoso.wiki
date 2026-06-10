@@ -1,37 +1,30 @@
-# CT-PE-07 - Partição de Equivalência - Cadastro de idoso e rede de cuidado
+# CT-PE-07 - Partição de Equivalência - Rede de cuidado
 
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-PE-07 |
 | Tipo | Aceite |
 | Técnica | Partição de Equivalência |
-| Requisito relacionado | R3 - Permitir cadastro e atualização de perfil de idoso. |
-| Modo de falha relacionado | Não se aplica diretamente |
-| Pré-condições | Sistema SOS Idoso disponível em localhost e dados mínimos cadastrados quando houver autenticação. |
-| Dados de entrada | Dados válidos e inválidos definidos conforme a técnica selecionada. |
-| Resultado esperado | O sistema deve aceitar entradas válidas, bloquear entradas inválidas e exibir mensagem compatível com a regra de negócio. |
+| Entrada foco | phone |
+| Regra avaliada | Telefone do contato é obrigatório. |
+| Responsável | Arthur Eduardo Ferreira de Souza |
 
 ## Modelagem
 
-### Técnica aplicada
+A técnica foi aplicada em uma entrada específica. Cada partição representa um grupo bem definido de valores possíveis.
 
-Partição de Equivalência.
-
-### Cenários derivados
-
-| Cenário | Entrada / condição | Resultado esperado |
-|---|---|---|
-| 1 | Entrada válida para Cadastro de idoso e rede de cuidado. | Fluxo concluído com sucesso. |
-| 2 | Entrada inválida ou condição de risco relacionada a F7. | Sistema bloqueia, orienta ou registra a falha conforme o comportamento esperado. |
+| Partição | Grupo de valores | Valor usado no teste | Resultado esperado |
+|---|---|---|---|
+| P1 | Telefone preenchido | 61988887777 | 201 - contato adicionado |
+| P2 | Telefone vazio | (vazio) | 400 - telefone obrigatório |
 
 ## Passos do teste
 
-1. Acessar o sistema SOS Idoso.
-2. Navegar até a funcionalidade relacionada a Cadastro de idoso e rede de cuidado.
-3. Informar os dados definidos no cenário.
-4. Executar a ação principal da tela ou endpoint.
-5. Conferir mensagem, status ou evidência apresentada.
+1. Preparar o estado inicial informado na modelagem.
+2. Informar exatamente o valor indicado na tabela.
+3. Executar a ação principal do endpoint ou da tela.
+4. Conferir status, mensagem ou elemento visível esperado.
 
 ## Evidência esperada
 
-O teste deve ser rastreado na matriz da página Monitoramento: Rastreabilidade e relacionado aos relatórios da suíte Robot ou à collection Postman correspondente.
+A evidência deve aparecer no relatório Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.

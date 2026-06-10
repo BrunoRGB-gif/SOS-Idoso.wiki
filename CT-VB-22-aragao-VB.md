@@ -1,37 +1,31 @@
-# CT-VB-22 - Análise de Valor de Borda - Registro de ocorrência e pedido médico
+# CT-VB-22 - Análise de Valor de Borda - Ocorrência
 
 | Campo | Conteúdo |
 |---|---|
 | Identificador | CT-VB-22 |
-| Tipo | Controle de Falha |
+| Tipo | Controle de falha |
 | Técnica | Análise de Valor de Borda |
-| Requisito relacionado | R10 - Permitir médico assumir pedido e responder mensagem. |
-| Modo de falha relacionado | F22 - Usuário não médico assume pedido |
-| Pré-condições | Sistema SOS Idoso disponível em localhost e dados mínimos cadastrados quando houver autenticação. |
-| Dados de entrada | Dados válidos e inválidos definidos conforme a técnica selecionada. |
-| Resultado esperado | O sistema deve aceitar entradas válidas, bloquear entradas inválidas e exibir mensagem compatível com a regra de negócio. |
+| Entrada foco | elderId |
+| Regra avaliada | Identificador do idoso deve existir e pertencer ao usuário. |
+| Responsável | Eduardo Mendes Aragão |
 
 ## Modelagem
 
-### Técnica aplicada
+A técnica foi aplicada nos valores imediatamente abaixo, no limite e acima do limite da entrada analisada.
 
-Análise de Valor de Borda.
-
-### Cenários derivados
-
-| Cenário | Entrada / condição | Resultado esperado |
-|---|---|---|
-| 1 | Entrada válida para Registro de ocorrência e pedido médico. | Fluxo concluído com sucesso. |
-| 2 | Entrada inválida ou condição de risco relacionada a F22. | Sistema bloqueia, orienta ou registra a falha conforme o comportamento esperado. |
+| Borda | Classe | Valor usado no teste | Resultado esperado |
+|---|---|---|---|
+| VB1 | Sem idoso | elderId vazio | 403/bloqueio |
+| VB2 | Idoso existente | elderId válido | 201 |
+| VB3 | Idoso inexistente | elderId 99999 | 403 |
 
 ## Passos do teste
 
-1. Acessar o sistema SOS Idoso.
-2. Navegar até a funcionalidade relacionada a Registro de ocorrência e pedido médico.
-3. Informar os dados definidos no cenário.
-4. Executar a ação principal da tela ou endpoint.
-5. Conferir mensagem, status ou evidência apresentada.
+1. Preparar o estado inicial informado na modelagem.
+2. Informar exatamente o valor indicado na tabela.
+3. Executar a ação principal do endpoint ou da tela.
+4. Conferir status, mensagem ou elemento visível esperado.
 
 ## Evidência esperada
 
-O teste deve ser rastreado na matriz da página Monitoramento: Rastreabilidade e relacionado aos relatórios da suíte Robot ou à collection Postman correspondente.
+A evidência deve aparecer no relatório Postman ou Robot relacionado, contendo o caso executado, o resultado esperado, o resultado obtido e o status aprovado/reprovado.
